@@ -1,0 +1,1074 @@
+<!doctype html>
+<html lang="zh-CN" class="dark"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#07080c"><title>中国地震灾害模拟实验室 · v12 全要素综合版</title>
+<style>
+:root{
+  color-scheme:dark;
+  --bg:#07080c;
+  --surface:rgba(24,27,34,0.82);
+  --surface-grouped:#1f232c;
+  --surface-hover:#272c37;
+  --glass:rgba(26,29,38,0.68);
+  --glass-border:rgba(255,255,255,0.11);
+  --glass-highlight:inset 0 1px 0 rgba(255,255,255,0.16);
+  --label:rgba(255,255,255,0.95);
+  --secondary:rgba(235,235,245,0.64);
+  --tertiary:rgba(235,235,245,0.40);
+  --separator:rgba(255,255,255,0.085);
+  --separator-strong:rgba(255,255,255,0.14);
+  --blue:#0a84ff;
+  --blue-soft:rgba(10,132,255,0.18);
+  --blue-border:rgba(10,132,255,0.42);
+  --red:#ff453a;
+  --orange:#ff9f0a;
+  --yellow:#ffd60a;
+  --green:#30d158;
+  --purple:#bf5af2;
+  --teal:#64d2ff;
+  --pink:#ff375f;
+  --shadow-card:0 12px 36px rgba(0,0,0,0.42),var(--glass-highlight);
+  --shadow-float:0 10px 28px rgba(0,0,0,0.52),inset 0 1px 0 rgba(255,255,255,0.18);
+  --r:18px;
+  --r-sm:12px;
+  --spring:cubic-bezier(0.22,1,0.36,1);
+  --font:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text","PingFang SC","Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box}
+html{font-size:100%;-webkit-text-size-adjust:100%;background:var(--bg)}
+body{
+  margin:0;
+  background:radial-gradient(ellipse 80% 50% at 50% -10%,rgba(10,132,255,0.11),transparent 65%),
+             radial-gradient(ellipse 60% 40% at 100% 100%,rgba(191,90,242,0.07),transparent 60%),
+             var(--bg);
+  color:var(--label);
+  font:14px/1.45 var(--font);
+  -webkit-font-smoothing:antialiased;
+  min-height:100vh;
+}
+button,input,select{font:inherit;color:inherit}
+button,select,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{
+  cursor:pointer;min-height:44px;border:0;border-radius:12px;padding:0 15px;
+  font-weight:600;letter-spacing:-0.01em;
+  transition:transform .16s var(--spring),background .16s ease,filter .16s ease;
+}
+button:active{transform:scale(0.97)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:2.5px solid var(--blue);outline-offset:2px}
+header{
+  height:62px;display:flex;align-items:center;justify-content:space-between;padding:0 22px;
+  background:rgba(16,18,24,0.72);border-bottom:1px solid var(--separator-strong);
+  box-shadow:inset 0 -1px 0 rgba(255,255,255,0.04);
+  position:sticky;top:0;z-index:20;
+  backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);
+}
+.brand{display:flex;align-items:center;gap:12px;font-weight:700;font-size:16px;letter-spacing:-0.02em}
+.brandmark{
+  width:34px;height:34px;border-radius:10px;
+  background:linear-gradient(145deg,rgba(10,132,255,0.34),rgba(10,132,255,0.12));
+  border:1px solid rgba(10,132,255,0.38);
+  box-shadow:inset 0 1px 0 rgba(255,255,255,0.22);
+  color:var(--teal);display:grid;place-items:center;font-size:18px;
+}
+.subtitle{font-size:10px;color:var(--tertiary);font-weight:600;letter-spacing:0.11em;margin-top:1px}
+.headmeta{font-size:12px;color:var(--secondary);display:flex;align-items:center;gap:8px}
+.dot{color:var(--green);font-size:10px}
+main{
+  display:grid;grid-template-columns:322px minmax(420px,1fr) 322px;align-items:start;
+  gap:14px;padding:14px;max-width:1920px;margin:auto;min-height:calc(100vh - 62px);
+}
+.panel{
+  background:var(--surface);border:1px solid var(--glass-border);border-radius:var(--r);
+  box-shadow:var(--shadow-card);backdrop-filter:blur(20px) saturate(150%);
+  -webkit-backdrop-filter:blur(20px) saturate(150%);overflow:auto;min-width:0;
+}
+.panelhead{
+  padding:15px 18px;border-bottom:1px solid var(--separator);
+  font-weight:700;font-size:14px;letter-spacing:-0.015em;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.micro{font-size:10px;color:var(--tertiary);letter-spacing:0.12em;font-weight:600}
+.section{padding:14px 18px;border-bottom:1px solid var(--separator)}
+.section:last-child{border-bottom:0}
+.eyebrow{font-size:10px;letter-spacing:0.11em;color:var(--tertiary);font-weight:700;margin-bottom:9px;text-transform:uppercase}
+label{display:block;font-size:12px;color:var(--secondary);margin:9px 0 5px;font-weight:500}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.presetbar{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:4px}
+.presetbtn{
+  min-height:33px;padding:0 6px;border-radius:9px;font-size:11px;font-weight:600;
+  background:var(--surface-grouped);color:var(--secondary);border:1px solid var(--separator);
+}
+.presetbtn:hover{background:var(--surface-hover);color:var(--label)}
+.presetbtn.active{background:var(--blue-soft);color:var(--teal);border-color:var(--blue-border)}
+input[type=number],input[type=datetime-local],input[type=text],select{
+  width:100%;height:37px;border:1px solid var(--separator-strong);border-radius:10px;
+  padding:0 10px;background:var(--surface-grouped);color:var(--label);outline:none;
+  font-variant-numeric:tabular-nums;transition:border-color .15s ease,background .15s ease;
+}
+input:focus,select:focus{border-color:var(--blue);background:#232833}
+select option{background:#181b22;color:#fff}
+input[type=range]{touch-action:pan-y;min-height:26px;width:100%;accent-color:var(--blue);margin:3px 0 0;min-width:0;cursor:pointer}
+.paramcontrol{display:grid;grid-template-columns:minmax(0,1fr) 72px;gap:8px;align-items:center}
+.paramcontrol .paramnum{height:33px;padding:0 8px;text-align:right}
+.rangehead{display:flex;justify-content:space-between;align-items:center;margin-top:4px}
+.rangehead label{margin:0}
+.val{font-variant-numeric:tabular-nums;font-weight:700;color:var(--teal);font-size:12.5px}
+.hint{font-size:10.5px;color:var(--tertiary);margin-top:5px;line-height:1.48}
+.primary{
+  background:linear-gradient(180deg,#1a8cff,#0070e0);color:#fff;width:100%;margin-top:12px;
+  box-shadow:0 4px 16px rgba(10,132,255,0.34),inset 0 1px 0 rgba(255,255,255,0.28);
+}
+.primary:hover{filter:brightness(1.07)}
+.secondary{background:var(--surface-grouped);color:var(--label);border:1px solid var(--separator-strong)}
+.secondary:hover{background:var(--surface-hover)}
+.actions{display:flex;gap:8px;margin-top:8px}.actions button,select,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+button{flex:1}
+.status{font-size:11px;color:var(--secondary);margin-top:9px}.status b{color:var(--green)}
+/* Map Card */
+.centercol{display:flex;flex-direction:column;gap:14px;min-width:0}
+.mapcard{
+  position:relative;width:100%;min-height:460px;border-radius:var(--r);
+  border:1px solid var(--glass-border);overflow:hidden;background:#0a0f17;box-shadow:var(--shadow-card);
+}
+.dock{overflow:visible}
+.dockgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0}
+.dockgrid>.section{border-bottom:0}
+.dockgrid>.section:first-child{border-right:1px solid var(--separator)}
+.dockactions{
+  padding:13px 18px 16px;border-top:1px solid var(--separator);
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  background:rgba(255,255,255,0.015);
+}
+.dockactions .primary{width:auto;min-width:170px;margin-top:0;flex:1 1 180px}
+.dockactions .actions{margin-top:0;flex:0 0 auto;min-width:168px}
+.dockactions .status{margin-top:0;flex:1 1 200px;text-align:right}
+#mapSvg{width:100%;height:auto;aspect-ratio:1000/700;min-height:0;display:block;touch-action:none;overflow:hidden}
+.hit{pointer-events:all;fill:transparent;cursor:crosshair}
+.maptop{
+  position:absolute;z-index:4;left:12px;right:12px;top:12px;
+  display:flex;justify-content:space-between;align-items:flex-start;gap:8px;pointer-events:none;
+}
+.mapchip{
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;
+  padding:8px 12px;font-size:12px;box-shadow:var(--shadow-float);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);pointer-events:none;
+}
+.mapchip b{display:block;letter-spacing:-0.01em}
+.mapchip small{display:block;color:var(--secondary);font-size:10px;margin-top:1px}
+.maptools{
+  display:flex;gap:4px;pointer-events:auto;align-items:center;flex-wrap:nowrap;justify-content:flex-end;
+  max-width:100%;overflow-x:auto;flex:0 1 auto;
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;padding:4px;
+  box-shadow:var(--shadow-float);backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+}
+button,select,input{touch-action:manipulation;-webkit-tap-highlight-color:transparent}
+.maptools button{
+  min-height:32px;min-width:30px;padding:0 8px;border-radius:8px;font-size:10.5px;white-space:nowrap;flex:0 0 auto;
+  background:rgba(255,255,255,0.06);border:1px solid transparent;color:var(--label);
+}
+.maptools button:hover{background:rgba(255,255,255,0.12)}
+.layerbtn[aria-pressed=true]{background:var(--blue-soft);border-color:var(--blue-border);color:var(--teal)}
+.geoselect{
+  height:32px;width:auto;padding:0 7px;border-radius:8px;font-size:10.5px;font-weight:600;flex:0 0 auto;white-space:nowrap;
+  background:rgba(255,255,255,0.06);border:1px solid var(--separator);color:var(--label);
+}
+.zoomlvl{min-width:40px;text-align:center;font-size:11px;font-weight:600;color:var(--secondary);font-variant-numeric:tabular-nums}
+.maplegend{
+  position:absolute;left:12px;bottom:12px;z-index:4;pointer-events:none;
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:12px;
+  padding:9px 12px;font-size:10px;box-shadow:var(--shadow-float);
+  backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);
+}
+.legendrow{display:flex;align-items:center;gap:6px;margin-top:5px;color:var(--secondary)}
+.sw{width:8px;height:8px;border-radius:50%;display:inline-block}
+.mapnote{
+  position:absolute;right:12px;bottom:12px;z-index:4;pointer-events:none;
+  background:var(--glass);border:1px solid var(--glass-border);border-radius:10px;
+  padding:7px 10px;color:var(--secondary);font-size:10px;max-width:46%;line-height:1.45;
+  box-shadow:var(--shadow-float);backdrop-filter:blur(20px) saturate(160%);-webkit-backdrop-filter:blur(20px) saturate(160%);
+}
+/* Right Panel */
+.metriccard{padding:14px 17px;border-bottom:1px solid var(--separator)}
+.metric{font-size:28px;font-weight:750;letter-spacing:-0.03em;font-variant-numeric:tabular-nums;line-height:1.15}
+.metric small{font-size:11px;color:var(--secondary);font-weight:500;letter-spacing:0;margin-left:3px}
+.muted{font-size:11px;color:var(--secondary)}
+.stat{display:flex;justify-content:space-between;align-items:baseline;gap:8px;margin:7px 0;font-size:12px;color:var(--secondary)}
+.stat b{color:var(--label);font-variant-numeric:tabular-nums;text-align:right}
+.bar{height:5px;background:rgba(255,255,255,0.08);border-radius:99px;overflow:hidden;margin-top:9px}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--teal));border-radius:99px;transition:width .25s var(--spring)}
+.stackbar{display:flex;height:8px;border-radius:99px;overflow:hidden;background:rgba(255,255,255,0.08);margin:8px 0 6px}
+.stackbar i{display:block;height:100%;transition:width .28s var(--spring)}
+.stacklegend{display:grid;grid-template-columns:1fr 1fr;gap:4px 8px;font-size:10px;color:var(--secondary);margin-bottom:6px}
+.stacklegend span{display:inline-flex;align-items:center;gap:4px}
+.stacklegend b{color:var(--label);font-variant-numeric:tabular-nums}
+.geobox{
+  background:rgba(255,255,255,0.04);border:1px solid var(--separator);
+  border-radius:var(--r-sm);padding:9px 11px;margin-top:9px;font-size:11px;line-height:1.6;
+}
+.georow{display:flex;justify-content:space-between;gap:6px;color:var(--secondary)}
+.georow b{color:var(--label);font-variant-numeric:tabular-nums}
+.climatepill{
+  display:inline-flex;align-items:center;gap:5px;margin-top:6px;
+  padding:3px 9px;border-radius:99px;font-size:10.5px;font-weight:600;
+  background:rgba(100,210,255,0.14);color:var(--teal);border:1px solid rgba(100,210,255,0.3);
+}
+.badge{display:inline-block;padding:1px 6px;border-radius:6px;font-size:9.5px;font-weight:650;margin-left:5px;background:rgba(255,255,255,0.1);color:var(--label)}
+.badge-local{background:rgba(255,159,10,0.2);color:var(--orange)}
+#events{padding:0 16px 12px}
+.event{padding:9px 0;border-bottom:1px solid var(--separator);font-size:12px}
+.event:last-child{border-bottom:0}
+.event b{display:block;letter-spacing:-0.01em}
+.event span{font-size:10px;color:var(--secondary);display:block;margin-top:2px;line-height:1.45;font-variant-numeric:tabular-nums}
+.coeffdetails{margin-top:10px;border:1px solid var(--separator);border-radius:var(--r-sm);padding:8px 10px;background:rgba(255,255,255,0.025)}
+.coeffdetails summary{cursor:pointer;font-size:11px;font-weight:600;color:var(--label);min-height:24px}
+.tablewrap{overflow-x:auto;margin-top:8px}
+.coefftable{border-collapse:collapse;font-size:9.5px;width:100%;font-variant-numeric:tabular-nums}
+.coefftable th,.coefftable td{padding:5px 6px;border-bottom:1px solid var(--separator);text-align:right;white-space:nowrap}
+.coefftable th:first-child,.coefftable td:first-child{text-align:left}
+.coefftable th{color:var(--tertiary);font-weight:600;background:rgba(255,255,255,0.03)}
+a{color:var(--teal);text-decoration:none}a:hover{text-decoration:underline}
+.disclaimer{padding:13px 16px;background:rgba(0,0,0,0.22);color:var(--tertiary);font-size:10px;line-height:1.55}
+/* Dark Cartography */
+.land{fill:#151d28;stroke:#394a61;stroke-width:1.8;stroke-linejoin:round}
+.prov{fill:none;stroke:#2d3c52;stroke-width:0.95;stroke-dasharray:3 2}
+.geo-zone{fill:#c7a455;opacity:.20;stroke:#d6b768;stroke-width:1.2;stroke-dasharray:4 4}
+.geo-zone-crust{fill:#4e8ad1;opacity:.20;stroke:#64a2e8;stroke-width:1.2;stroke-dasharray:4 4}
+.geo-zone-seismo{fill:#a86fd4;opacity:.20;stroke:#c28eed;stroke-width:1.2;stroke-dasharray:2 3}
+.fault{fill:none;stroke:#ff5e57;stroke-width:2.1;stroke-dasharray:6 4;opacity:.88}
+.provlabel{font:9.5px var(--font);fill:rgba(195,212,232,0.52);paint-order:stroke;stroke:#151d28;stroke-width:2.6px;stroke-linejoin:round}
+.staticcity{fill:#8da7c7;stroke:#0b111a;stroke-width:1}
+.staticcitylabel{font:9px var(--font);fill:rgba(220,232,248,0.72);paint-order:stroke;stroke:#151d28;stroke-width:2.4px;stroke-linejoin:round}
+.citylabel{font:10.5px var(--font);fill:#fff;paint-order:stroke;stroke:#0b111a;stroke-width:3px;stroke-linejoin:round}
+.ringlabel{font:700 10.5px var(--font);paint-order:stroke;stroke:#0b111a;stroke-width:3px;stroke-linejoin:round}
+.frontlabel{font:700 10.5px var(--font);fill:var(--orange);paint-order:stroke;stroke:#0b111a;stroke-width:3px;stroke-linejoin:round}
+.waveP{fill:none;stroke:var(--teal);stroke-width:2.2;stroke-dasharray:2 6;opacity:.92}
+.waveS{fill:none;stroke:var(--orange);stroke-width:2.2;stroke-dasharray:8 5;opacity:.92}
+.waveL{fill:none;stroke:var(--pink);stroke-width:1.9;stroke-dasharray:1 5;opacity:.9}
+.epic{fill:var(--red);stroke:#fff;stroke-width:2.5}
+.maptext{font:11.5px var(--font);fill:rgba(165,186,214,0.42)}
+.sea-label{font:12px var(--font);letter-spacing:3px;fill:rgba(130,156,190,0.38)}
+code{font-family:ui-monospace,"SF Mono",Menlo,monospace;font-size:10px;background:rgba(255,255,255,0.08);padding:1px 5px;border-radius:5px;color:var(--teal)}
+@media(min-width:1121px){.mapcard{height:clamp(460px,62vh,620px)}#mapSvg{height:100%;width:100%}}
+@media(max-width:1120px){main{grid-template-columns:minmax(280px,36%) minmax(0,1fr)}.right{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.right .panelhead,.right .disclaimer{grid-column:1/-1}.right .metriccard{border-right:1px solid var(--separator)}.dockgrid{grid-template-columns:1fr}.dockgrid>.section:first-child{border-right:0;border-bottom:1px solid var(--separator)}.dockactions .status{text-align:left}}
+@media(max-width:900px){.panel,header,.mapchip,.maptools,.maplegend,.mapnote{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}.panel{background:rgba(20,23,30,0.96)}header{background:rgba(12,14,19,0.97)}.mapchip,.maptools,.maplegend,.mapnote{background:rgba(18,22,30,0.94)}}
+@media(prefers-reduced-transparency:reduce){.panel,header,.mapchip,.maptools,.maplegend,.mapnote{backdrop-filter:none!important;-webkit-backdrop-filter:none!important;background:#161922}}
+@media(max-width:720px){header{height:56px;padding:0 13px}.headmeta{display:none}main{display:flex;flex-direction:column;padding:9px;gap:10px}.centercol{order:0;width:100%}.mapcard{min-height:320px;height:auto}.left{order:1;width:100%}.right{order:2;display:block;width:100%}#mapSvg{width:100%;height:300px;min-height:280px;touch-action:pan-y}.right .metriccard{border-right:0}.panel{overflow:visible}.mapnote{display:none}.mapchip{display:none}.maptop{left:8px;right:8px;top:8px;justify-content:center}.maptools{width:100%;justify-content:center;flex-wrap:nowrap;overflow-x:auto}.maplegend{left:8px;bottom:8px;padding:6px 8px;font-size:9px}.dockactions{flex-direction:column;align-items:stretch}.dockactions .primary,.dockactions .actions{width:100%;min-width:0}.dockactions .status{text-align:left}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important;animation:none!important}}
+</style></head><body>
+<header>
+  <div class="brand">
+    <div class="brandmark">⌁</div>
+    <div>中国地震灾害模拟实验室<div class="subtitle">SEISMIC · CLIMATE · INFRASTRUCTURE · V12</div></div>
+  </div>
+  <div class="headmeta"><span class="dot">●</span>完全离线可用 · 零外部依赖 · 海拔/气候/基建耦合</div>
+</header>
+<main>
+<section class="panel left">
+  <div class="panelhead">模拟参数 <span class="micro">SCENARIO</span></div>
+  <div class="section">
+    <div class="eyebrow">00 / 历史震例快速校验</div>
+    <div class="presetbar">
+      <button type="button" class="presetbtn active" data-preset="chengdu" onclick="if(window.__applyPreset)window.__applyPreset('chengdu')">成都 6.5</button>
+      <button type="button" class="presetbtn" data-preset="tangshan" onclick="if(window.__applyPreset)window.__applyPreset('tangshan')">唐山 7.8</button>
+      <button type="button" class="presetbtn" data-preset="wenchuan" onclick="if(window.__applyPreset)window.__applyPreset('wenchuan')">汶川 8.0</button>
+      <button type="button" class="presetbtn" data-preset="jishishan" onclick="if(window.__applyPreset)window.__applyPreset('jishishan')">积石山 6.2</button>
+      <button type="button" class="presetbtn" data-preset="luding" onclick="if(window.__applyPreset)window.__applyPreset('luding')">泸定 6.8</button>
+      <button type="button" class="presetbtn" data-preset="huining" onclick="if(window.__applyPreset)window.__applyPreset('huining')">会宁 5.8</button>
+    </div>
+    <div class="hint">一键载入典型震源、断裂、气候（如积石山寒潮低温）与抗震情景。</div>
+  </div>
+  <div class="section">
+    <div class="eyebrow">01 / 震源位置</div>
+    <label>震中经纬度 · 轻点地图选点</label>
+    <div class="grid2"><input id="lat" type="number" step=".001" value="30.5728" aria-label="纬度"><input id="lon" type="number" step=".001" value="104.0668" aria-label="经度"></div>
+    <label for="place">地点备注</label>
+    <input id="place" type="text" value="四川省成都市附近">
+    <div class="hint" id="faultHint">在地图上轻点设置震中；滚轮或双指缩放地图。</div>
+  </div>
+  <div class="section">
+    <div class="eyebrow">02 / 震源与断层机制</div>
+    <div class="rangehead"><label for="mag">震级（Ms 近似）</label><span class="val" id="magv">6.5</span></div>
+    <div class="paramcontrol"><input id="mag" type="range" min="3" max="9.5" step="0.1" value="6.5" aria-label="震级滑块"><input id="magNum" class="paramnum" type="number" min="3" max="9.5" step="0.1" value="6.5" aria-label="震级数值"></div>
+    <div class="rangehead"><label for="depth">震源深度</label><span class="val" id="depthv">12 km</span></div>
+    <div class="paramcontrol"><input id="depth" type="range" min="1" max="70" step="1" value="12" aria-label="震源深度滑块"><input id="depthNum" class="paramnum" type="number" min="1" max="70" step="1" value="12" aria-label="震源深度数值"></div>
+    <label for="type">发震断层机制</label>
+    <select id="type"><option value="reverse">逆冲型（挤压 · 上盘放大 +0.20）</option><option value="strike">走滑型（强化椭圆方向性）</option><option value="normal">正断层型（拉张 · 基准）</option></select>
+    <label for="region">地震动衰减分区</label>
+    <select id="region"><option value="qinghai">青藏区</option><option value="east">东部强震区</option><option value="medium">中强地震区</option><option value="xinjiang">新疆区</option></select>
+  </div>
+  <div class="section">
+    <div class="eyebrow">03 / 发生情景</div>
+    <label for="time">模拟发生时间</label>
+    <input id="time" type="datetime-local">
+    <label for="activity">人口活动时段</label>
+    <select id="activity"><option value="0.85">工作日白天（室内率 68%）</option><option value="1.25">夜间睡眠（室内率 95% · 高致死）</option><option value="0.95">周末 / 休息日（室内率 78%）</option></select>
+  </div>
+  <div class="section">
+    <div class="eyebrow">04 / 地质条件与建筑易损性</div>
+    <label for="geology">地质构造 / 地貌类型</label>
+    <select id="geology"><option value="bedrock">稳固基岩山地（−0.15 · 低滑坡）</option><option value="plain">冲积平原 / 河谷（+0.15 · 液化风险）</option><option value="basin" selected>深厚沉积盆地（+0.35 · 共振放大）</option><option value="loess">黄土高原 / 陡坡山区（+0.22 · 高滑坡）</option></select>
+    <label for="soil">场地条件 / Vs30 代理（Ⅱ类为基准）</label>
+    <select id="soil"><option value="0">Ⅰ类 · 基岩（−0.25 度）</option><option value="1" selected>Ⅱ类 · 一般场地（0.00 基准）</option><option value="2">Ⅲ类 · 软土场地（+0.40 度）</option><option value="3">Ⅳ类 · 深厚软土（+0.75 度）</option></select>
+    <label for="building">建筑结构抗震水平</label>
+    <select id="building"><option value="0.65">较高 · 新建抗震框架为主</option><option value="1" selected>混合 · 框架 / 砖混 / 农房</option><option value="1.45">较低 · 老旧砖混与非设防土坯</option><option value="1.85">极脆弱 · 历史非设防情景（如1976前）</option></select>
+    <div class="rangehead"><label for="elev">震中海拔（地形放大与高寒效应）</label><span class="val" id="elevv">500 m</span></div>
+    <div class="paramcontrol"><input id="elev" type="range" min="0" max="5000" step="50" value="500" aria-label="海拔滑块"><input id="elevNum" class="paramnum" type="number" min="0" max="5000" step="50" value="500" aria-label="海拔数值"></div>
+    <label for="density">震中本地人口密度（非示例城市中心）</label>
+    <select id="density"><option value="120">农村 / 山区（约 120 人/km²）</option><option value="900" selected>县城 / 城乡结合（约 900 人/km²）</option><option value="4000">地级市建成区（约 4,000 人/km²）</option><option value="9000">超大城市核心区（约 9,000 人/km²）</option></select>
+  </div>
+</section>
+
+<div class="centercol">
+<div class="mapcard">
+  <svg id="mapSvg" viewBox="0 0 1000 700" width="1000" height="700" preserveAspectRatio="xMidYMid meet" role="img" aria-label="中国地图交互式地震模拟图">
+    <defs><clipPath id="chinaClip"><path id="chinaClipPath" d="M564.2 597.2 L554.2 592.7 L553.8 580.4 L559.8 573.9 L573.1 569.9 L580.1 570.3 L582.9 575.7 L577.5 582.0 L574.7 590.3 L564.2 597.2 Z M208.4 251.7 L207.4 243.5 L215.8 239.8 L204.8 214.9 L229.0 209.2 L235.2 206.0 L244.0 180.4 L268.1 185.1 L274.9 178.7 L275.5 164.3 L285.6 163.0 L294.9 153.5 L299.6 152.3 L302.8 162.3 L313.1 169.8 L330.4 175.2 L338.8 186.7 L334.1 203.5 L338.5 209.7 L353.0 212.1 L369.4 214.1 L384.1 223.0 L391.6 224.6 L397.2 237.8 L404.3 246.3 L417.8 246.0 L442.9 249.2 L459.1 247.2 L471.1 249.3 L489.1 258.0 L503.9 258.0 L509.3 262.4 L523.4 254.7 L543.1 249.8 L561.4 249.2 L575.6 244.2 L584.3 236.5 L592.8 231.7 L590.9 227.0 L587.0 221.5 L593.4 212.3 L600.2 213.6 L612.7 216.5 L624.9 208.9 L643.4 203.3 L652.4 193.9 L660.9 189.8 L678.6 187.9 L688.2 189.5 L689.6 184.5 L678.5 174.5 L668.8 169.9 L659.4 175.2 L647.4 172.9 L640.5 174.7 L637.4 168.9 L646.0 154.6 L651.9 143.8 L666.5 149.2 L683.7 140.2 L683.6 133.9 L694.6 118.7 L701.3 114.1 L701.2 106.2 L694.5 102.8 L704.6 95.7 L719.7 93.1 L735.8 92.7 L754.1 97.0 L764.7 102.3 L772.3 116.7 L776.8 122.9 L781.1 131.6 L785.6 145.7 L806.8 150.2 L821.2 160.4 L826.1 173.8 L844.6 173.9 L855.2 168.2 L875.3 164.0 L868.9 176.9 L864.2 182.1 L860.0 197.8 L851.8 211.7 L837.0 209.2 L826.6 214.2 L829.8 226.5 L828.1 243.4 L821.8 243.7 L821.9 251.0 L814.0 242.6 L809.2 250.6 L790.4 256.7 L792.3 264.3 L781.8 263.8 L776.0 259.3 L767.6 269.4 L754.2 277.1 L744.3 286.3 L727.3 290.5 L718.3 297.1 L705.2 301.1 L711.7 294.4 L709.1 288.9 L718.7 279.2 L712.3 271.7 L701.7 276.8 L687.9 286.7 L680.4 296.0 L668.5 296.7 L662.3 303.3 L668.7 313.0 L678.7 315.4 L679.1 321.8 L688.7 326.0 L702.4 315.7 L713.2 321.3 L721.1 321.7 L723.0 329.2 L705.8 333.2 L700.1 340.9 L688.3 348.1 L682.0 358.1 L695.1 366.0 L699.9 380.0 L707.3 393.1 L715.6 404.1 L715.4 414.8 L707.7 418.7 L710.6 426.3 L717.8 430.7 L715.9 442.4 L712.9 453.7 L706.0 455.0 L697.2 470.5 L687.3 489.3 L676.0 506.3 L659.2 519.5 L642.3 531.6 L628.6 533.2 L621.1 539.6 L616.9 534.9 L610.0 542.0 L593.0 549.2 L580.1 551.4 L576.0 566.5 L569.2 567.3 L566.0 557.0 L568.9 551.4 L552.6 546.9 L546.8 549.2 L534.6 545.5 L528.8 539.7 L530.7 531.4 L519.6 528.8 L513.7 523.4 L503.3 531.1 L491.5 532.7 L481.8 532.6 L475.2 536.1 L468.9 538.2 L470.7 554.6 L464.3 554.2 L463.2 550.8 L462.8 544.9 L453.9 549.1 L448.6 546.5 L439.5 541.1 L443.1 529.2 L435.4 526.4 L432.5 513.3 L419.6 515.6 L421.1 498.7 L432.6 486.7 L433.1 474.9 L432.7 464.0 L427.4 460.6 L423.4 452.1 L416.2 453.2 L403.1 451.1 L407.2 445.1 L401.5 436.2 L392.8 442.2 L382.6 438.7 L368.6 447.8 L357.5 458.4 L347.7 460.2 L342.3 456.4 L335.9 456.0 L327.2 452.7 L320.6 456.3 L312.6 467.0 L311.6 455.7 L304.1 458.7 L289.9 457.3 L276.2 454.0 L266.3 447.7 L256.8 444.9 L252.7 438.1 L245.9 436.0 L233.6 426.7 L223.8 422.3 L218.8 425.7 L201.8 415.7 L189.9 406.6 L186.5 390.9 L195.2 392.8 L195.6 385.5 L190.8 378.2 L192.0 366.5 L178.9 349.7 L158.9 344.0 L155.3 333.0 L146.3 326.3 L144.1 322.2 L142.3 314.0 L142.7 308.5 L135.3 305.2 L131.3 306.7 L128.2 293.4 L131.7 290.1 L130.0 286.8 L141.6 280.0 L150.1 277.2 L162.9 279.2 L167.5 270.0 L183.2 268.3 L187.5 262.6 L206.7 254.9 L208.4 251.7 Z M714.0 508.5 L706.7 531.5 L701.4 543.2 L695.0 531.1 L693.6 520.5 L700.8 506.5 L710.5 495.6 L716.1 499.9 L714.0 508.5 Z"/></clipPath></defs>
+    <rect width="1000" height="700" fill="#0b111a"/>
+    <g opacity=".35"><path d="M0 200H1000M0 350H1000M0 500H1000M250 0V700M500 0V700M750 0V700" stroke="#243449" stroke-width="1" stroke-dasharray="2 8"/></g>
+    <text x="876" y="595" class="sea-label">南 海</text><text x="26" y="72" class="maptext">N 54°</text><text x="26" y="646" class="maptext">N 18°</text>
+    <g id="baseMap">
+      <path class="land" id="chinaLand" d="M564.2 597.2 L554.2 592.7 L553.8 580.4 L559.8 573.9 L573.1 569.9 L580.1 570.3 L582.9 575.7 L577.5 582.0 L574.7 590.3 L564.2 597.2 Z M208.4 251.7 L207.4 243.5 L215.8 239.8 L204.8 214.9 L229.0 209.2 L235.2 206.0 L244.0 180.4 L268.1 185.1 L274.9 178.7 L275.5 164.3 L285.6 163.0 L294.9 153.5 L299.6 152.3 L302.8 162.3 L313.1 169.8 L330.4 175.2 L338.8 186.7 L334.1 203.5 L338.5 209.7 L353.0 212.1 L369.4 214.1 L384.1 223.0 L391.6 224.6 L397.2 237.8 L404.3 246.3 L417.8 246.0 L442.9 249.2 L459.1 247.2 L471.1 249.3 L489.1 258.0 L503.9 258.0 L509.3 262.4 L523.4 254.7 L543.1 249.8 L561.4 249.2 L575.6 244.2 L584.3 236.5 L592.8 231.7 L590.9 227.0 L587.0 221.5 L593.4 212.3 L600.2 213.6 L612.7 216.5 L624.9 208.9 L643.4 203.3 L652.4 193.9 L660.9 189.8 L678.6 187.9 L688.2 189.5 L689.6 184.5 L678.5 174.5 L668.8 169.9 L659.4 175.2 L647.4 172.9 L640.5 174.7 L637.4 168.9 L646.0 154.6 L651.9 143.8 L666.5 149.2 L683.7 140.2 L683.6 133.9 L694.6 118.7 L701.3 114.1 L701.2 106.2 L694.5 102.8 L704.6 95.7 L719.7 93.1 L735.8 92.7 L754.1 97.0 L764.7 102.3 L772.3 116.7 L776.8 122.9 L781.1 131.6 L785.6 145.7 L806.8 150.2 L821.2 160.4 L826.1 173.8 L844.6 173.9 L855.2 168.2 L875.3 164.0 L868.9 176.9 L864.2 182.1 L860.0 197.8 L851.8 211.7 L837.0 209.2 L826.6 214.2 L829.8 226.5 L828.1 243.4 L821.8 243.7 L821.9 251.0 L814.0 242.6 L809.2 250.6 L790.4 256.7 L792.3 264.3 L781.8 263.8 L776.0 259.3 L767.6 269.4 L754.2 277.1 L744.3 286.3 L727.3 290.5 L718.3 297.1 L705.2 301.1 L711.7 294.4 L709.1 288.9 L718.7 279.2 L712.3 271.7 L701.7 276.8 L687.9 286.7 L680.4 296.0 L668.5 296.7 L662.3 303.3 L668.7 313.0 L678.7 315.4 L679.1 321.8 L688.7 326.0 L702.4 315.7 L713.2 321.3 L721.1 321.7 L723.0 329.2 L705.8 333.2 L700.1 340.9 L688.3 348.1 L682.0 358.1 L695.1 366.0 L699.9 380.0 L707.3 393.1 L715.6 404.1 L715.4 414.8 L707.7 418.7 L710.6 426.3 L717.8 430.7 L715.9 442.4 L712.9 453.7 L706.0 455.0 L697.2 470.5 L687.3 489.3 L676.0 506.3 L659.2 519.5 L642.3 531.6 L628.6 533.2 L621.1 539.6 L616.9 534.9 L610.0 542.0 L593.0 549.2 L580.1 551.4 L576.0 566.5 L569.2 567.3 L566.0 557.0 L568.9 551.4 L552.6 546.9 L546.8 549.2 L534.6 545.5 L528.8 539.7 L530.7 531.4 L519.6 528.8 L513.7 523.4 L503.3 531.1 L491.5 532.7 L481.8 532.6 L475.2 536.1 L468.9 538.2 L470.7 554.6 L464.3 554.2 L463.2 550.8 L462.8 544.9 L453.9 549.1 L448.6 546.5 L439.5 541.1 L443.1 529.2 L435.4 526.4 L432.5 513.3 L419.6 515.6 L421.1 498.7 L432.6 486.7 L433.1 474.9 L432.7 464.0 L427.4 460.6 L423.4 452.1 L416.2 453.2 L403.1 451.1 L407.2 445.1 L401.5 436.2 L392.8 442.2 L382.6 438.7 L368.6 447.8 L357.5 458.4 L347.7 460.2 L342.3 456.4 L335.9 456.0 L327.2 452.7 L320.6 456.3 L312.6 467.0 L311.6 455.7 L304.1 458.7 L289.9 457.3 L276.2 454.0 L266.3 447.7 L256.8 444.9 L252.7 438.1 L245.9 436.0 L233.6 426.7 L223.8 422.3 L218.8 425.7 L201.8 415.7 L189.9 406.6 L186.5 390.9 L195.2 392.8 L195.6 385.5 L190.8 378.2 L192.0 366.5 L178.9 349.7 L158.9 344.0 L155.3 333.0 L146.3 326.3 L144.1 322.2 L142.3 314.0 L142.7 308.5 L135.3 305.2 L131.3 306.7 L128.2 293.4 L131.7 290.1 L130.0 286.8 L141.6 280.0 L150.1 277.2 L162.9 279.2 L167.5 270.0 L183.2 268.3 L187.5 262.6 L206.7 254.9 L208.4 251.7 Z M714.0 508.5 L706.7 531.5 L701.4 543.2 L695.0 531.1 L693.6 520.5 L700.8 506.5 L710.5 495.6 L716.1 499.9 L714.0 508.5 Z"/>
+      <g id="geoLayer" style="display:none"><path class="geo-zone" d="M140 300L230 250 350 290 390 390 300 470 190 430Z"/><path class="geo-zone" d="M390 370L490 350 560 410 530 510 430 530 370 460Z"/><path class="geo-zone" d="M600 220L710 210 770 290 730 370 640 350Z"/></g>
+      <g id="geoLayerCrust" style="display:none"><path class="geo-zone-crust" d="M180 180L340 160 420 230 360 300 220 290 160 240Z"/><path class="geo-zone-crust" d="M420 300L560 270 640 340 600 430 470 450 410 380Z"/><path class="geo-zone-crust" d="M640 150L780 140 830 220 760 280 660 250Z"/></g>
+      <g id="geoLayerSeismo" style="display:none"><path class="geo-zone-seismo" d="M230 380L330 350 400 420 350 500 250 500 210 440Z"/><path class="geo-zone-seismo" d="M480 220L600 200 660 270 610 340 500 330 460 270Z"/><path class="geo-zone-seismo" d="M550 450L670 430 720 500 670 560 570 550Z"/></g>
+      <g id="faultLayer" style="display:none"></g>
+      <g id="realProvinceLines" aria-label="在线省级边界"></g>
+      <g id="regionLabels" class="maptext"><text x="266.1" y="268.1">新疆</text><text x="607.1" y="239.5">内蒙古</text><text x="643.6" y="313.9">华北</text><text x="308.8" y="382.6">青藏高原</text><text x="517.0" y="419.7">四川盆地</text><text x="686.2" y="411.2">华东</text><text x="601.0" y="525.6">华南</text></g>
+      <g id="staticProvinceLabels" pointer-events="none"><text x="648.7" y="282.6" text-anchor="middle" class="provlabel">北京</text><text x="660.1" y="295.4" text-anchor="middle" class="provlabel">天津</text><text x="625.4" y="313.2" text-anchor="middle" class="provlabel">河北</text><text x="598.6" y="319.3" text-anchor="middle" class="provlabel">山西</text><text x="620.2" y="223.3" text-anchor="middle" class="provlabel">内蒙古</text><text x="724.0" y="266.7" text-anchor="middle" class="provlabel">辽宁</text><text x="767.5" y="232.3" text-anchor="middle" class="provlabel">吉林</text><text x="786.0" y="170.3" text-anchor="middle" class="provlabel">黑龙江</text><text x="709.9" y="413.0" text-anchor="middle" class="provlabel">上海</text><text x="686.1" y="385.7" text-anchor="middle" class="provlabel">江苏</text><text x="693.7" y="440.1" text-anchor="middle" class="provlabel">浙江</text><text x="658.6" y="401.9" text-anchor="middle" class="provlabel">安徽</text><text x="668.1" y="484.6" text-anchor="middle" class="provlabel">福建</text><text x="640.3" y="462.1" text-anchor="middle" class="provlabel">江西</text><text x="670.3" y="337.1" text-anchor="middle" class="provlabel">山东</text><text x="614.6" y="372.5" text-anchor="middle" class="provlabel">河南</text><text x="598.2" y="414.2" text-anchor="middle" class="provlabel">湖北</text><text x="591.4" y="462.2" text-anchor="middle" class="provlabel">湖南</text><text x="612.3" y="523.8" text-anchor="middle" class="provlabel">广东</text><text x="555.8" y="516.6" text-anchor="middle" class="provlabel">广西</text><text x="567.5" y="583.0" text-anchor="middle" class="provlabel">海南</text><text x="544.7" y="427.3" text-anchor="middle" class="provlabel">重庆</text><text x="481.5" y="418.7" text-anchor="middle" class="provlabel">四川</text><text x="532.6" y="473.7" text-anchor="middle" class="provlabel">贵州</text><text x="466.9" y="499.7" text-anchor="middle" class="provlabel">云南</text><text x="307.4" y="406.0" text-anchor="middle" class="provlabel">西藏</text><text x="557.0" y="353.1" text-anchor="middle" class="provlabel">陕西</text><text x="495.3" y="341.6" text-anchor="middle" class="provlabel">甘肃</text><text x="400.6" y="346.4" text-anchor="middle" class="provlabel">青海</text><text x="523.9" y="324.0" text-anchor="middle" class="provlabel">宁夏</text><text x="269.7" y="265.7" text-anchor="middle" class="provlabel">新疆</text><text x="704.2" y="517.7" text-anchor="middle" class="provlabel">台湾</text></g>
+      <g id="staticCityLabels" pointer-events="none"><circle cx="298.0" cy="230.6" r="2.2" class="staticcity"/><text x="303.0" y="226.6" class="staticcitylabel">乌鲁木齐</text><circle cx="495.5" cy="341.6" r="2.2" class="staticcity"/><text x="500.5" y="337.6" class="staticcitylabel">兰州</text><circle cx="470.4" cy="333.7" r="2.2" class="staticcity"/><text x="475.4" y="329.7" class="staticcitylabel">西宁</text><circle cx="524.7" cy="306.9" r="2.2" class="staticcity"/><text x="529.7" y="302.9" class="staticcitylabel">银川</text><circle cx="557.7" cy="366.2" r="2.2" class="staticcity"/><text x="562.7" y="362.2" class="staticcitylabel">西安</text><circle cx="498.3" cy="420.1" r="2.2" class="staticcity"/><text x="503.3" y="416.1" class="staticcitylabel">成都</text><circle cx="528.6" cy="434.6" r="2.2" class="staticcity"/><text x="533.6" y="430.6" class="staticcitylabel">重庆</text><circle cx="481.9" cy="499.3" r="2.2" class="staticcity"/><text x="486.9" y="495.3" class="staticcitylabel">昆明</text><circle cx="529.5" cy="476.3" r="2.2" class="staticcity"/><text x="534.5" y="472.3" class="staticcitylabel">贵阳</text><circle cx="623.0" cy="419.9" r="2.2" class="staticcity"/><text x="628.0" y="415.9" class="staticcitylabel">武汉</text><circle cx="614.7" cy="360.4" r="2.2" class="staticcity"/><text x="619.7" y="356.4" class="staticcitylabel">郑州</text><circle cx="648.6" cy="286.6" r="2.2" class="staticcity"/><text x="653.6" y="282.6" class="staticcitylabel">北京</text><circle cx="657.3" cy="333.2" r="2.2" class="staticcity"/><text x="662.3" y="329.2" class="staticcitylabel">济南</text><circle cx="710.3" cy="410.7" r="2.2" class="staticcity"/><text x="715.3" y="406.7" class="staticcitylabel">上海</text><circle cx="683.8" cy="484.5" r="2.2" class="staticcity"/><text x="688.8" y="480.5" class="staticcitylabel">福州</text><circle cx="610.3" cy="526.6" r="2.2" class="staticcity"/><text x="615.3" y="522.6" class="staticcitylabel">广州</text><circle cx="341.3" cy="433.3" r="2.2" class="staticcity"/><text x="346.3" y="429.3" class="staticcitylabel">拉萨</text><circle cx="771.9" cy="202.3" r="2.2" class="staticcity"/><text x="776.9" y="198.3" class="staticcitylabel">哈尔滨</text></g>
+    </g>
+    <g id="provinceNameLabels" pointer-events="none"></g><g id="rings"></g><g id="cities"></g><g id="epicenter"><circle cx="498.2" cy="420.2" r="16" fill="#ff453a" opacity=".18"/><circle cx="498.2" cy="420.2" r="9" fill="#ff453a" opacity=".28"/><circle cx="498.2" cy="420.2" r="5.5" class="epic"/><text x="511.2" y="409.2" class="citylabel">震中</text></g>
+    <rect x="120" y="85" width="755" height="515" fill="transparent" class="hit" id="mapHit"/>
+  </svg>
+  <div class="maptop">
+    <div class="mapchip"><b>地震影响场 · 椭圆等震线</b><small id="mapstate">内置离线矢量底图 · 零外部请求</small></div>
+    <div class="maptools">
+      <button id="zoomOut" aria-label="缩小地图">−</button>
+      <span class="zoomlvl" id="zoomLvl">100%</span>
+      <button id="zoomIn" aria-label="放大地图">＋</button>
+      <button id="faultToggle" class="layerbtn" aria-pressed="false">断层示意（非实测）</button>
+      <select id="geoSelect" class="geoselect" aria-label="可选地质图层">
+        <option value="none">地质层 · 关</option>
+        <option value="tectonic">活动构造分区</option>
+        <option value="crust">地壳厚度分区</option>
+        <option value="seismo">地震构造区划</option>
+      </select>
+    </div>
+  </div>
+  <div class="maplegend"><b>图层图例</b>
+    <div class="legendrow"><i class="sw" style="background:#ff453a"></i>Ⅸ度及以上</div>
+    <div class="legendrow"><i class="sw" style="background:#ff9f0a"></i>Ⅶ–Ⅷ度</div>
+    <div class="legendrow"><i class="sw" style="background:#ffd60a"></i>Ⅴ–Ⅵ度</div>
+    <div class="legendrow"><i class="sw" style="background:#64d2ff"></i>Ⅳ度及以下</div>
+    <div class="legendrow"><i class="sw" style="background:#64d2ff"></i>P　<i class="sw" style="background:#ff9f0a"></i>S　<i class="sw" style="background:#ff375f"></i>面波</div>
+  </div>
+  <div class="mapnote" id="mapnote">内置离线矢量底图、35 座 WGS-84 城市点与 iGeo 示意断裂带，断网可完整运行；支持本地情景自动保存与 JSON 导入/导出。</div>
+</div>
+
+<section class="panel dock" aria-label="气候与经济基建调节面板">
+  <div class="panelhead">气候 · 经济 · 基建调节 <span class="micro">ENVIRONMENT &amp; INFRA</span></div>
+  <div class="dockgrid">
+    <div class="section">
+      <div class="eyebrow">05 / 区域气候与极端天气</div>
+      <label for="weather">天气情景预设</label>
+      <select id="weather">
+        <option value="clear" selected>晴朗温和（10–26℃ · 基准）</option>
+        <option value="cold">寒潮严寒（低温失温 · 救援缩短）</option>
+        <option value="rain">强降雨 / 台风（诱发滑坡泥石流）</option>
+        <option value="snow">暴雪冰冻（失温 + 严重阻断救援）</option>
+        <option value="heat">高温热浪（被困脱水与中暑风险）</option>
+      </select>
+      <div class="rangehead"><label for="temp">环境气温</label><span class="val" id="tempv">18 °C</span></div>
+      <div class="paramcontrol"><input id="temp" type="range" min="-25" max="42" step="1" value="18" aria-label="气温滑块"><input id="tempNum" class="paramnum" type="number" min="-25" max="42" step="1" value="18" aria-label="气温数值"></div>
+      <div class="rangehead"><label for="precip">震后 72h 累计降水</label><span class="val" id="precipv">5 mm</span></div>
+      <div class="paramcontrol"><input id="precip" type="range" min="0" max="250" step="5" value="5" aria-label="降水滑块"><input id="precipNum" class="paramnum" type="number" min="0" max="250" step="5" value="5" aria-label="降水数值"></div>
+      <div class="hint" id="climateHint">当前识别气候带：亚热带湿润季风区</div>
+    </div>
+    <div class="section">
+      <div class="eyebrow">06 / 经济 · 交通 · 城市基建</div>
+      <label for="infra">城市基建与抗震设防执行水平</label>
+      <select id="infra">
+        <option value="tier1">一线 / 强省会（生命线强 · ×0.76）</option>
+        <option value="tier2" selected>普通地级市（常规基建 · ×1.00）</option>
+        <option value="county">县城 / 乡镇（老旧管网 · ×1.18）</option>
+        <option value="remote">偏远山区 / 农村（薄弱 · ×1.32）</option>
+      </select>
+      <label for="transport">交通路网可达性（影响 72h 救援）</label>
+      <select id="transport">
+        <option value="high">高速 / 高铁 / 航空枢纽（×0.88）</option>
+        <option value="mid" selected>普通国省道网络（×1.00）</option>
+        <option value="low">山区单通道 / 易断路（×1.30）</option>
+      </select>
+      <label for="medical">医疗与应急救治能力</label>
+      <select id="medical">
+        <option value="strong">三甲集中 / 创伤中心充足（×0.85）</option>
+        <option value="normal" selected>区域一般医疗水平（×1.00）</option>
+        <option value="weak">基层医疗薄弱（×1.22）</option>
+      </select>
+    </div>
+  </div>
+  <div class="dockactions">
+    <button class="primary" id="run">▶　开始地震模拟</button>
+    <div class="actions"><button class="secondary" id="pause">暂停动画</button><button class="secondary" id="reset">重置</button></div>
+    <div class="actions"><button class="secondary" id="exportJson" title="离线导出当前参数与结果 JSON">导出 JSON</button><button class="secondary" id="importJson" title="从本地 JSON 恢复模拟情景">导入 JSON</button><input id="importFile" type="file" accept="application/json,.json" hidden></div>
+    <div class="status" id="status">离线就绪：所有计算与情景存档均在浏览器本地执行。</div>
+  </div>
+</section>
+</div>
+
+<aside class="panel right">
+  <div class="panelhead">模拟结果 <span class="micro">LIVE OUTPUT</span></div>
+  <div class="metriccard">
+    <div class="eyebrow">模拟进度</div>
+    <div class="metric" id="elapsed">00:00 <small>模拟秒</small></div>
+    <div class="muted" id="eventtime">尚未触发</div>
+    <div class="bar"><i id="progress"></i></div>
+  </div>
+  <div class="metriccard">
+    <div class="eyebrow">地震动 · 地质与气候耦合结果</div>
+    <div class="metric" id="pga">待运行 <small>αE / PGA</small></div>
+    <div class="muted" id="pgaNote">启动模拟后显示分区公式计算值及适用性提示。</div>
+    <div class="climatepill" id="climateBadge">气候带 · —</div>
+    <div class="geobox" id="geoBreakdown">
+      <div class="georow"><span>震中基准烈度（Ⅱ类）</span><b id="gbBase">—</b></div>
+      <div class="georow"><span>断层近场增益</span><b id="gbFault">—</b></div>
+      <div class="georow"><span>Vs30 场地放大</span><b id="gbSoil">—</b></div>
+      <div class="georow"><span>发震机制 / 地质地貌</span><b id="gbMechGeo">—</b></div>
+      <div class="georow"><span>地形海拔放大</span><b id="gbElev">—</b></div>
+      <div class="georow"><span>地质总修正（限幅后）</span><b id="gbTotal">—</b></div>
+    </div>
+    <div class="stat"><span>影响人口（含震中本地）</span><b id="affected">—</b></div>
+    <div class="stat"><span>估算受伤人数</span><b id="injured">—</b></div>
+    <div class="stat"><span>估算死亡人数（中位数）</span><b id="fatal" style="color:var(--red)">—</b></div>
+    <div class="stackbar" aria-label="死亡原因四通道构成比例">
+      <i id="barCollapse" style="background:var(--red);width:0%"></i>
+      <i id="barNonCol" style="background:var(--orange);width:0%"></i>
+      <i id="barSec" style="background:var(--purple);width:0%"></i>
+      <i id="barClimate" style="background:var(--teal);width:0%"></i>
+    </div>
+    <div class="stacklegend">
+      <span><i class="sw" style="background:var(--red)"></i>倒塌 <b id="fatalCollapse">—</b></span>
+      <span><i class="sw" style="background:var(--orange)"></i>非倒塌 <b id="fatalNonCol">—</b></span>
+      <span><i class="sw" style="background:var(--purple)"></i>滑坡/液化 <b id="fatalSec">—</b></span>
+      <span><i class="sw" style="background:var(--teal)"></i>气候暴露 <b id="fatalClimate">—</b></span>
+    </div>
+    <div class="muted" id="fatalRange">启动模拟后给出 90% 不确定区间。</div>
+    <div class="stat"><span>最高估算烈度</span><b id="maxint">—</b></div>
+    <div class="stat"><span>救援受阻系数（72h）</span><b id="rescueTxt">—</b></div>
+    <div class="stat"><span>降雨滑坡放大</span><b id="rainMultTxt">—</b></div>
+    <div class="stat"><span>基建/医疗综合修正</span><b id="infraMultTxt">—</b></div>
+    <div class="stat"><span>最近示意断裂带</span><b id="nearestFaultTxt">—</b></div>
+    <div class="stat"><span>衰减分区</span><b id="regionResult">青藏区</b></div>
+  </div>
+  <div class="metriccard">
+    <div class="eyebrow">合成波形 · P / S / 面波</div>
+    <div class="muted" id="waveCaption">开始模拟后显示最近示例城市接收到的合成波形。</div>
+    <svg id="waveSvg" viewBox="0 0 420 170" role="img" aria-label="P波S波面波合成示意波形" style="width:100%;height:auto;margin-top:8px;background:#0d1118;border:1px solid var(--separator-strong);border-radius:12px"></svg>
+  </div>
+  <div class="metriccard">
+    <div class="eyebrow">区域烈度与多通道伤亡列表</div>
+    <div id="events"><div class="event"><b>等待模拟</b><span>开始后显示示例城市及震中本地估算。</span></div></div>
+  </div>
+  <div class="metriccard">
+    <div class="eyebrow">v11 气候与地质耦合模型</div>
+    <div class="muted" style="line-height:1.65">在 2D 极坐标积分与房屋倒塌三通道模型基础上新增 <b>气候与天气系统</b>：<br>
+      • <b>低温失温</b>：&lt; 5℃ 激活（夜间暴露风险显著上升，如 2023 积石山寒潮）<br>
+      • <b>高温脱水</b>：&gt; 32℃ 增加被困者热应激死亡<br>
+      • <b>强降雨滑坡</b>：72h 降水放大次生地质灾害通道（黄土/龙门山/鲜水河-磨西段更显著）</div>
+    <details class="coeffdetails"><summary>查看 v11 易损性与分烈度死亡率对照</summary>
+      <div class="tablewrap"><table class="coefftable"><thead><tr><th>烈度</th><th>混合·倒塌</th><th>混合·晴天</th><th>老旧·寒夜</th><th>历史极脆弱</th></tr></thead><tbody id="fragilityTableBody"></tbody></table></div>
+    </details>
+  </div>
+  <div class="metriccard">
+    <div class="eyebrow">iGeo 地质所参考与模型透明度</div>
+    <div class="muted" style="line-height:1.65">根据中国地质科学院地质研究所（iGeo）公开研究，增补巴颜喀拉块体周缘<b>龙门山（映秀-北川）</b>、<b>鲜水河（康定/磨西段）</b>、<b>东昆仑</b>及<b>阿尔金</b>等断裂带示意及其次生滑坡/堰塞湖风险权重。PGA（αE）仍采用 GB 18306—2015 表 4 系数。</div>
+    <div class="hint" style="margin-top:7px">
+      <a href="http://www.igeo.cgs.gov.cn/ywjx/kydt/202209/t20220919_712193.html" target="_blank" rel="noopener">iGeo：鲜水河-磨西段泸定地震应急考察（1786 堰塞湖史例）</a><br>
+      <a href="http://www.igeo.cgs.gov.cn/sys/dlgzydlx/wckzsys/202401/t20240110_751952.html" target="_blank" rel="noopener">iGeo：汶川科钻实验室（龙门山断裂带研究）</a><br>
+      <a href="http://www.igeo.cgs.gov.cn/kpyd/dxzs/201812/t20181207_472983.html" target="_blank" rel="noopener">iGeo：地震触发滑坡与泥石流特征科普</a><br>
+      <a href="https://pmc.ncbi.nlm.nih.gov/articles/PMC12215195/" target="_blank" rel="noopener">PMC12215195：中国历史地震分烈度死亡率统计</a><br>
+      <a href="https://www.cea-igp.ac.cn/Uploads/Attach/mrbj/2747728240.pdf" target="_blank" rel="noopener">第五代区划图衰减关系及烈度分区系数</a>
+    </div>
+    <details class="coeffdetails"><summary>查看表 4：四分区 αE / PGA 系数</summary><div class="tablewrap"><table class="coefftable"><thead><tr><th>分区</th><th>轴</th><th>A₁</th><th>B₁</th><th>A₂</th><th>B₂</th><th>C</th><th>D</th><th>E</th></tr></thead><tbody>
+      <tr><td>东部强震</td><td>长</td><td>1.979</td><td>.671</td><td>3.533</td><td>.432</td><td>−2.315</td><td>2.088</td><td>.399</td></tr><tr><td>东部强震</td><td>短</td><td>1.176</td><td>.660</td><td>2.753</td><td>.418</td><td>−2.004</td><td>.944</td><td>.447</td></tr>
+      <tr><td>中强地震</td><td>长</td><td>2.417</td><td>.498</td><td>3.706</td><td>.298</td><td>−2.079</td><td>2.802</td><td>.295</td></tr><tr><td>中强地震</td><td>短</td><td>1.715</td><td>.471</td><td>2.690</td><td>.321</td><td>−1.723</td><td>1.295</td><td>.331</td></tr>
+      <tr><td>新疆</td><td>长</td><td>1.791</td><td>.720</td><td>3.403</td><td>.472</td><td>−2.389</td><td>1.772</td><td>.424</td></tr><tr><td>新疆</td><td>短</td><td>.983</td><td>.713</td><td>2.610</td><td>.463</td><td>−2.118</td><td>.825</td><td>.465</td></tr>
+      <tr><td>青藏</td><td>长</td><td>2.387</td><td>.645</td><td>3.807</td><td>.411</td><td>−2.416</td><td>2.647</td><td>.366</td></tr><tr><td>青藏</td><td>短</td><td>1.003</td><td>.609</td><td>2.457</td><td>.388</td><td>−1.854</td><td>.612</td><td>.457</td></tr>
+    </tbody></table></div></details>
+  </div>
+  <div class="disclaimer"><b>模型边界：</b>本工具用于科普与交互演示，不是地震预报、气象预报或应急决策系统。断裂带坐标为示意折线，气候参数与次生伤亡系数为经验场景假设，未接入实时气象站或逐栋建筑普查。</div>
+</aside>
+</main>
+<script>
+(()=>{
+'use strict';
+window.addEventListener('error',function(ev){var el=document.getElementById('status');if(el){el.textContent='脚本异常：'+(ev.message||'未知错误');}});
+const $=id=>document.getElementById(id), NS='http://www.w3.org/2000/svg';
+const cities=[
+ ['成都',30.5728,104.0668,21.4],['重庆',29.5630,106.5516,32.0],['西安',34.3416,108.9398,13.0],['兰州',36.0611,103.8343,4.4],
+ ['武汉',30.5928,114.3055,13.7],['昆明',25.0389,102.7183,8.6],['郑州',34.7466,113.6253,12.7],['北京',39.9042,116.4074,21.8],
+ ['上海',31.2304,121.4737,24.9],['拉萨',29.6525,91.1721,0.9],['乌鲁木齐',43.8256,87.6168,4.1],['广州',23.1291,113.2644,18.8],
+ ['济南',36.6512,117.1201,9.4],['福州',26.0745,119.2965,8.5],['贵阳',26.6470,106.6302,6.6],['银川',38.4872,106.2309,2.9],
+ ['太原',37.8706,112.5489,5.4],['西宁',36.6171,101.7782,2.5],['唐山',39.6309,118.1802,7.7],['绵阳',31.4675,104.6791,4.9],
+ ['雅安',29.9805,103.0133,1.4],['玉树',33.0056,97.0085,0.42],['昭通',27.3383,103.7172,5.0],['喀什',39.4677,75.9898,4.5],
+ ['石家庄',38.0428,114.5149,11.2],['南京',32.0603,118.7969,9.5],['杭州',30.2741,120.1551,12.4],['沈阳',41.8057,123.4315,9.1],
+ ['长春',43.8171,125.3235,9.1],['哈尔滨',45.8038,126.5350,10.0],['长沙',28.2282,112.9388,10.4],['南昌',28.6829,115.8582,6.5],
+ ['南宁',22.8170,108.3665,8.9],['海口',20.0440,110.1983,3.0],['呼和浩特',40.8415,111.7519,3.5]
+];
+// 增补来自中国地质科学院地质研究所（iGeo）重点研究的断裂带及其滑坡/堰塞湖风险权重
+const majorFaults=[
+ {name:'龙门山断裂带（映秀-北川）',landslideWeight:1.35,pts:[[29.8,102.6],[31.0,103.5],[32.0,104.5],[32.7,105.4]]},
+ {name:'鲜水河-小江断裂带（含磨西段）',landslideWeight:1.40,pts:[[31.6,99.9],[30.5,101.2],[29.6,102.2],[27.3,103.0],[25.0,103.1],[24.0,102.9]]},
+ {name:'东昆仑断裂带（巴颜喀拉北缘）',landslideWeight:1.20,pts:[[36.0,90.5],[35.6,94.5],[35.4,98.0],[34.7,101.5],[34.1,103.8]]},
+ {name:'阿尔金断裂带',landslideWeight:1.05,pts:[[36.8,84.0],[38.2,89.0],[39.3,94.0],[40.0,98.5]]},
+ {name:'海原-祁连断裂带',landslideWeight:1.25,pts:[[38.6,99.5],[37.6,101.8],[36.9,103.7],[36.5,105.6],[35.6,106.8]]},
+ {name:'郯庐断裂带',landslideWeight:0.85,pts:[[31.2,116.7],[33.8,117.9],[36.2,118.7],[39.0,121.0],[41.5,123.0]]},
+ {name:'华北/唐山断裂带',landslideWeight:0.90,pts:[[38.2,115.5],[39.2,117.2],[39.7,118.3],[40.3,119.5]]},
+ {name:'天山南缘断裂带',landslideWeight:1.15,pts:[[39.5,75.5],[40.8,79.0],[41.7,82.5],[42.3,86.0]]}
+];
+const presets={
+ chengdu:{lat:30.5728,lon:104.0668,place:'四川省成都市附近',mag:6.5,depth:12,type:'reverse',region:'qinghai',activity:'0.85',geology:'basin',soil:'1',building:'1',density:'4000',elev:500,weather:'clear',temp:18,precip:5,infra:'tier1',transport:'high',medical:'strong'},
+ tangshan:{lat:39.63,lon:118.18,place:'河北唐山（1976 情景）',mag:7.8,depth:12,type:'strike',region:'east',activity:'1.25',geology:'plain',soil:'2',building:'1.85',density:'4000',elev:30,weather:'clear',temp:22,precip:10,infra:'county',transport:'mid',medical:'weak'},
+ wenchuan:{lat:31.01,lon:103.37,place:'四川汶川/映秀（2008 情景）',mag:8.0,depth:14,type:'reverse',region:'qinghai',activity:'0.85',geology:'loess',soil:'1',building:'1.45',density:'900',elev:1350,weather:'rain',temp:16,precip:85,infra:'county',transport:'low',medical:'normal'},
+ luding:{lat:29.59,lon:102.08,place:'四川泸定磨西段（2022 情景）',mag:6.8,depth:16,type:'strike',region:'qinghai',activity:'0.85',geology:'loess',soil:'1',building:'1',density:'900',elev:1650,weather:'rain',temp:17,precip:35,infra:'county',transport:'low',medical:'normal'},
+ jishishan:{lat:35.70,lon:102.79,place:'甘肃积石山（2023 寒冬情景）',mag:6.2,depth:10,type:'reverse',region:'qinghai',activity:'1.25',geology:'loess',soil:'1',building:'1.45',density:'900',elev:2150,weather:'cold',temp:-14,precip:0,infra:'remote',transport:'low',medical:'weak'},
+ huining:{lat:35.69,lon:105.05,place:'甘肃会宁（2026 情景）',mag:5.8,depth:10,type:'normal',region:'medium',activity:'1.25',geology:'loess',soil:'1',building:'1.45',density:'120',elev:1750,weather:'cold',temp:-6,precip:0,infra:'remote',transport:'mid',medical:'weak'}
+};
+const weatherPresets={
+ clear:{temp:18,precip:5},
+ cold:{temp:-12,precip:0},
+ rain:{temp:17,precip:110},
+ snow:{temp:-10,precip:45},
+ heat:{temp:37,precip:0}
+};
+const xy=(lat,lon)=>({x:120+(lon-73)/62*755,y:85+(54-lat)/36*515});
+const ll=(x,y)=>({lat:54-(y-85)/515*36,lon:73+(x-120)/755*62});
+let point={lat:30.5728,lon:104.0668},zoom=1,pan={x:0,y:0},waveSpeeds=[6.0,3.5,2.8],elapsed=0,simDuration=60,timer=null,running=false,paused=false,drag=null,lastResult=null;
+function clamp(x,a,b){return Math.max(a,Math.min(b,x));}
+function node(tag,attrs,parent){let n=document.createElementNS(NS,tag);if(attrs){var _ks=Object.keys(attrs);for(var _i=0;_i<_ks.length;_i++){n.setAttribute(_ks[_i],attrs[_ks[_i]]);}}(parent||$('rings')).appendChild(n);return n;}
+function project(p){let a=xy(p.lat,p.lon);return {x:500+(a.x-500)*zoom+pan.x,y:350+(a.y-350)*zoom+pan.y};}
+function dist(a,b,c,d){const R=6371,rad=Math.PI/180,dl=(c-a)*rad,dn=(d-b)*rad;return 2*R*Math.asin(Math.sqrt(Math.sin(dl/2)**2+Math.cos(a*rad)*Math.cos(c*rad)*Math.sin(dn/2)**2));}
+function bearingRad(a,b,c,d){const rad=Math.PI/180,dl=(d-b)*rad,y=Math.sin(dl)*Math.cos(c*rad),x=Math.cos(a*rad)*Math.sin(c*rad)-Math.sin(a*rad)*Math.cos(c*rad)*Math.cos(dl);return Math.atan2(y,x);}
+function pointToSegDistKm(lat,lon,p1,p2){
+ const cosLat=Math.cos(((p1[0]+p2[0])/2)*Math.PI/180);
+ const x1=p1[1]*111*cosLat,y1=p1[0]*111,x2=p2[1]*111*cosLat,y2=p2[0]*111,px=lon*111*cosLat,py=lat*111;
+ const dx=x2-x1,dy=y2-y1,len2=dx*dx+dy*dy||1e-9;
+ const t=clamp(((px-x1)*dx+(py-y1)*dy)/len2,0,1);
+ const cx=x1+t*dx,cy=y1+t*dy;
+ return {dist:Math.hypot(px-cx,py-cy),strike:Math.atan2(dx,dy)};
+}
+function nearestFault(lat,lon){
+ let best={name:'背景构造区',dist:999,strike:0.7,landslideWeight:1.0};
+ for(const f of majorFaults){
+  for(let i=0;i<f.pts.length-1;i++){
+   const res=pointToSegDistKm(lat,lon,f.pts[i],f.pts[i+1]);
+   if(res.dist<best.dist)best={name:f.name,dist:res.dist,strike:res.strike,landslideWeight:f.landslideWeight||1.0};
+  }
+ }
+ return best;
+}
+const infraMap={tier1:{fat:0.76,res:0.80,name:'一线/强省会'},tier2:{fat:1.00,res:1.00,name:'普通地级市'},county:{fat:1.18,res:1.15,name:'县城/乡镇'},remote:{fat:1.32,res:1.35,name:'偏远山区/农村'}};
+const transportMap={high:0.88,mid:1.00,low:1.30};
+const medicalMap={strong:0.85,normal:1.00,weak:1.22};
+function autoElevation(lat,lon){
+ if(lon<98&&lat<37&&lat>27)return 4100; // 青藏高原腹地
+ if(lon<103.5&&lat<35&&lat>26)return 2400; // 川西/横断山区
+ if(lon>=102&&lon<=110&&lat>=34&&lat<=39)return 1450; // 黄土高原/甘宁
+ if(lon>=103&&lon<=107&&lat>=29&&lat<=32)return 500; // 四川盆地
+ if(lon<95&&lat>=38)return 1200; // 新疆盆地/天山周缘
+ if(lon>113&&lat<39)return 60; // 华北/华东/华南平原
+ return 350;
+}
+function autoClimateZone(lat,lon){
+ if(lon<102&&lat<38)return '青藏高原高寒气候区';
+ if(lon<106&&lat>=34)return '西北干旱/半干旱寒区';
+ if(lat>=41)return '东北/蒙北中温带寒区';
+ if(lat<25.5)return '华南亚热带/热带台风湿润区';
+ if(lon<110&&lat<34)return '西南湿润季风/山地气候区';
+ if(lat>=34)return '华北温带大陆性季风区';
+ return '长江流域亚热带湿润季风区';
+}
+function drawFaults(){
+ const g=$('faultLayer');if(!g)return;g.innerHTML='';
+ for(const f of majorFaults){
+  const d=f.pts.map((pt,i)=>{const p=xy(pt[0],pt[1]);return (i?'L':'M')+p.x.toFixed(1)+' '+p.y.toFixed(1);}).join(' ');
+  node('path',{d,class:'fault'},g);
+ }
+}
+function autoRegion(lat,lon){if(lon>110&&lat<40)return 'east';if(lon<90)return 'xinjiang';if(lat>38&&lon<105)return 'xinjiang';if(lat>33&&lon>105&&lon<120)return 'medium';return 'qinghai';}
+function setPoint(lat,lon,name,keepRegion){
+ point={lat:clamp(lat,18,54),lon:clamp(lon,73,135)};
+ $('lat').value=point.lat.toFixed(4);$('lon').value=point.lon.toFixed(4);
+ if(name)$('place').value=name;
+ if(!keepRegion){$('region').value=autoRegion(point.lat,point.lon);const ae=autoElevation(point.lat,point.lon);$('elev').value=ae;$('elevNum').value=ae;$('elevv').textContent=ae+' m';}
+ drawEpic();render();
+}
+function drawEpic(){
+ let g=$('epicenter');g.innerHTML='';let p=project(point);
+ node('circle',{cx:p.x,cy:p.y,r:16,fill:'#ff453a',opacity:.18},g);
+ node('circle',{cx:p.x,cy:p.y,r:9,fill:'#ff453a',opacity:.28},g);
+ node('circle',{cx:p.x,cy:p.y,r:5.5,class:'epic'},g);
+ node('text',{x:p.x+13,y:p.y-11,class:'citylabel'},g).textContent='震中';
+}
+
+const intensityCoeffs={
+ east:{name:'东部强震区',major:[5.7123,1.3626,-4.2903,25],minor:[3.6588,1.3626,-3.5406,13]},
+ medium:{name:'中强地震区',major:[5.8410,1.0710,-3.6570,15],minor:[3.9440,1.0710,-2.8450,7]},
+ xinjiang:{name:'新疆区',major:[5.6018,1.4347,-4.4899,25],minor:[3.6113,1.4347,-3.8477,13]},
+ qinghai:{name:'青藏区',major:[6.458,1.2746,-4.4709,25],minor:[3.3682,1.2746,-3.3119,9]}
+};
+const pgaCoeffs={
+ east:{name:'东部强震区',major:[1.979,.671,3.533,.432,-2.315,2.088,.399],minor:[1.176,.660,2.753,.418,-2.004,.944,.447]},
+ medium:{name:'中强地震区',major:[2.417,.498,3.706,.298,-2.079,2.802,.295],minor:[1.715,.471,2.690,.321,-1.723,1.295,.331]},
+ xinjiang:{name:'新疆区',major:[1.791,.720,3.403,.472,-2.389,1.772,.424],minor:[.983,.713,2.610,.463,-2.118,.825,.465]},
+ qinghai:{name:'青藏区',major:[2.387,.645,3.807,.411,-2.416,2.647,.366],minor:[1.003,.609,2.457,.388,-1.854,.612,.457]}
+};
+const siteFactor=[0.85,1.00,1.18,1.34];
+const soilBaseBoost=[-0.25,0.0,0.40,0.75];
+const mechBoostMap={reverse:0.20,strike:0.05,normal:0.0};
+const geoBoostMap={bedrock:-0.15,plain:0.15,basin:0.35,loess:0.22};
+const geoHazardMap={bedrock:0.04,plain:0.10,basin:0.08,loess:0.28};
+const geoNameMap={bedrock:'基岩山地',plain:'冲积平原',basin:'沉积盆地',loess:'黄土/陡坡'};
+
+function normCdf(x){
+ const t=1/(1+0.2316419*Math.abs(x));
+ const d=0.3989423*Math.exp(-x*x/2);
+ const p=d*t*(0.3193815+t*(-0.3565638+t*(1.781478+t*(-1.821256+t*1.330274))));
+ return x>0?1-p:p;
+}
+const bClasses={
+ high:{mu:11.30,sigma:0.90,leth:0.14},
+ mid:{mu:10.35,sigma:0.94,leth:0.22},
+ low:{mu:9.45,sigma:0.96,leth:0.28}
+};
+const bBlends={
+ '0.65':{high:0.62,mid:0.30,low:0.08,vuln:0.55},
+ '1':{high:0.28,mid:0.48,low:0.24,vuln:1.00},
+ '1.45':{high:0.06,mid:0.34,low:0.60,vuln:1.55},
+ '1.85':{high:0.02,mid:0.18,low:0.80,vuln:1.90}
+};
+const occMap={'0.85':0.68,'0.95':0.78,'1.25':0.95};
+const nightLethMap={'0.85':0.90,'0.95':1.00,'1.25':1.25};
+const casualtySigma=0.85;
+
+// 气候与天气修正计算
+function climateFactors(tempC,precipMm,weatherKey,activityKey){
+ const night=String(activityKey)==='1.25';
+ // 失温致死率基数（暴露/受困人员）：5℃以下启动，-15℃显著陡升
+ const coldStress=tempC<5?clamp((5-tempC)/20,0,1.6):0;
+ const heatStress=tempC>32?clamp((tempC-32)/12,0,1.2):0;
+ const rainLandslideMult=1.0+(precipMm>15?clamp((precipMm-15)/85,0,2.2):0);
+ const weatherRescueMult=
+  weatherKey==='snow'?1.28:
+  (weatherKey==='cold'||tempC<-5)?1.18:
+  (weatherKey==='rain'||precipMm>60)?1.22:
+  (weatherKey==='heat'||tempC>35)?1.08:1.0;
+ // 受困/失所人群在极端气温下的额外致死概率系数
+ const coldRateBase=coldStress>0?0.00018*Math.pow(coldStress,1.6)*(night?1.45:1.0):0;
+ const heatRateBase=heatStress>0?0.00009*Math.pow(heatStress,1.5):0;
+ return {coldRateBase,heatRateBase,rainLandslideMult,weatherRescueMult,coldStress,heatStress};
+}
+function rescueDelayFactor(I,M,geoKey,weatherRescueMult,soc){
+ const base=1.0+0.16*clamp((M-6.5)/1.5,0,1)*(geoKey==='loess'?1.25:1.0)*normCdf((I-8.2)/0.8);
+ const sRes=soc?(((infraMap[soc.infra]&&infraMap[soc.infra].res)||1)*(transportMap[soc.transport]||1)):1.0;
+ return clamp(base*(weatherRescueMult||1.0)*sRes,0.75,2.25);
+}
+function fatalityBreakdown(I,buildingKey,activityKey,geoKey,M,climate,faultLandslideWeight,soc){
+ if(I<4.8)return {total:0,colP:0,colFat:0,nonColFat:0,secFat:0,climFat:0,rescue:1};
+ const bk=String(buildingKey),ak=String(activityKey);
+ const w=bBlends[bk]||bBlends['1'];
+ const occ=occMap[ak]||0.78;
+ const nl=nightLethMap[ak]||1.0;
+ const clim=climate||{coldRateBase:0,heatRateBase:0,rainLandslideMult:1,weatherRescueMult:1};
+ const rescue=rescueDelayFactor(I,M||6.5,geoKey,clim.weatherRescueMult,soc);
+ let colP=0,colFat=0;
+ ['high','mid','low'].forEach(cls=>{
+  const c=bClasses[cls],wt=w[cls];
+  const p=I<5.0?0:normCdf((I-c.mu)/c.sigma);
+  const leth=Math.min(0.55,c.leth*(0.70+0.50*clamp((I-6.5)/4.0,0,1))*nl*rescue);
+  colP+=wt*p;
+  colFat+=wt*p*occ*leth;
+ });
+ const nonColBase=Math.exp(-20.2+1.50*Math.min(I,10.5));
+ const nonColFat=(1-colP)*Math.min(0.018,nonColBase*w.vuln*(occ/0.78));
+ const geoHaz=(geoHazardMap[geoKey]||0.08)*(faultLandslideWeight||1.0)*clim.rainLandslideMult;
+ const gate=normCdf((I-7.8)/0.85);
+ const secFat=colFat*geoHaz*gate;
+ // 气候直接致死（失温/高温脱水）：按烈度暴露门控（房屋受损、失所与被困人群）
+ const dispGate=normCdf((I-6.4)/0.9);
+ const climFat=Math.min(0.06,(clim.coldRateBase+clim.heatRateBase)*dispGate*(1+colP*6));
+ const socMult=soc?(((infraMap[soc.infra]&&infraMap[soc.infra].fat)||1)*(medicalMap[soc.medical]||1)):1.0;
+ const highAltMult=(soc&&soc.elev>2600)?(1+clamp((soc.elev-2600)/3000,0,0.18)):1.0;
+ const adjCol=colFat*socMult,adjNon=nonColFat*socMult,adjSec=secFat*socMult,adjClim=climFat*socMult*highAltMult;
+ const total=Math.min(0.55,adjCol+adjNon+adjSec+adjClim);
+ return {total,colP,colFat:adjCol,nonColFat:adjNon,secFat:adjSec,climFat:adjClim,rescue,socMult};
+}
+function injuryRatio(I){return clamp(18*Math.exp(-.36*(I-6.5)),2.5,24);}
+function fmtCount(n){if(!Number.isFinite(n)||n<=0)return '0';if(n<1)return '<1';if(n<10)return n.toFixed(1);return Math.round(n).toLocaleString('zh-CN');}
+function fmtSigned(n){return (n>=0?'+':'')+n.toFixed(2)+' 度';}
+function params(){
+ return {
+  M:+$('mag').value,H:+$('depth').value,soil:+$('soil').value,type:$('type').value,
+  building:$('building').value,activity:$('activity').value,region:$('region').value,
+  geology:$('geology').value,density:+$('density').value,
+  weather:$('weather').value,temp:+$('temp').value,precip:+$('precip').value,
+  elev:+$('elev').value,infra:$('infra').value,transport:$('transport').value,medical:$('medical').value
+ };
+}
+function hypoDistance(R,H){return Math.sqrt(R*R+H*H);}
+function intensityAxis(M,R,arr){const [A,B,C,R0]=arr;return A+B*M+C*Math.log10(Math.max(0,R)+R0);}
+function intensityAt(M,R,H,region,soil,mech,geo,azDiff,faultDist,elevM){
+ const q=intensityCoeffs[region]||intensityCoeffs.qinghai;
+ const Re=hypoDistance(R,H);
+ const major=intensityAxis(M,Re,q.major),minor=intensityAxis(M,Re,q.minor);
+ const c2=Math.cos(azDiff||0)**2;
+ const base=mech==='strike'?(major*c2+minor*(1-c2)):(major*(0.20+0.80*c2)+minor*(0.80-0.80*c2));
+ const fDist=Number.isFinite(faultDist)?faultDist:10;
+ const faultBoost=0.30*Math.exp(-fDist/18.0)*(mech==='reverse'?1.15:1.0)*Math.exp(-R/45.0);
+ const rawSoil=soilBaseBoost[soil]||0;
+ const soilBoost=rawSoil*(base>9.0?0.70:1.0);
+ const mechBoost=(mechBoostMap[mech]||0)*Math.exp(-R/60.0);
+ const geoBoost=(geoBoostMap[geo]||0)*(0.75+0.25*Math.exp(-R/80.0));
+ const el=Number.isFinite(elevM)?elevM:0;
+ const elevBoost=(el>1000?(clamp((el-1000)/3000,0,1)*(geo==='loess'?0.28:0.14)):0)*Math.exp(-R/75.0);
+ const delta=clamp(faultBoost+soilBoost+mechBoost+geoBoost+elevBoost,-0.50,1.25);
+ return {mean:clamp(base+delta,1,12),base,major,minor,Re,faultBoost,soilBoost,mechBoost,geoBoost,elevBoost,delta};
+}
+function pgaAxis(M,R,arr){const [A1,B1,A2,B2,C,D,E]=arr;const low=M<=6.5,A=low?A1:A2,B=low?B1:B2;return A+B*M+C*Math.log10(Math.max(0,R)+D*Math.exp(E*M));}
+function pgaAt(M,R,H,region,soil){
+ const coeff=pgaCoeffs[region];if(!coeff)return {gal:null,reason:'该分区当前没有可核实的 PGA 系数'};
+ const Re=hypoDistance(R,H),lgMaj=pgaAxis(M,Re,coeff.major),lgMin=pgaAxis(M,Re,coeff.minor);
+ const baseGal=10**((lgMaj+lgMin)/2),factor=siteFactor[soil]||1,maxM=region==='medium'?7:8;
+ return {gal:baseGal*factor,baseGal,Re,factor,valid:M>=4.5&&M<=maxM&&Re<=200,range:`Ms 4.5–${maxM}、R 0–200 km`};
+}
+function cityPolarExposure(q,epicDist,popM,density,fault,epicToCityAz,climate){
+ const r0=Math.sqrt(popM*1e6/(Math.PI*density));
+ const rings=6,angs=8;
+ let sumI=0,sumColP=0,sumTot=0,sumCol=0,sumNon=0,sumSec=0,sumClim=0,maxI=0,maxRescue=1;
+ for(let i=0;i<rings;i++){
+  const rr=Math.sqrt((i+0.5)/rings)*r0;
+  for(let j=0;j<angs;j++){
+   const th=(j+0.5)/angs*Math.PI*2;
+   const d=Math.sqrt(Math.max(0,epicDist*epicDist+rr*rr-2*epicDist*rr*Math.cos(th)));
+   const azDiff=(epicToCityAz||0)-fault.strike+th*0.2;
+   const att=intensityAt(q.M,d,q.H,q.region,q.soil,q.type,q.geology,azDiff,fault.dist,q.elev);
+   const fb=fatalityBreakdown(att.mean,q.building,q.activity,q.geology,q.M,climate,fault.landslideWeight,q);
+   sumI+=att.mean;if(att.mean>maxI)maxI=att.mean;if(fb.rescue>maxRescue)maxRescue=fb.rescue;
+   sumColP+=fb.colP;sumTot+=fb.total;sumCol+=fb.colFat;sumNon+=fb.nonColFat;sumSec+=fb.secFat;sumClim+=fb.climFat;
+  }
+ }
+ const n=rings*angs;
+ return {I:sumI/n,maxI,colP:sumColP/n,rate:sumTot/n,colRate:sumCol/n,nonRate:sumNon/n,secRate:sumSec/n,climRate:sumClim/n,maxRescue,r0};
+}
+function roman(n){return ['','Ⅰ','Ⅱ','Ⅲ','Ⅳ','Ⅴ','Ⅵ','Ⅶ','Ⅷ','Ⅸ','Ⅹ','Ⅺ','Ⅻ'][clamp(Math.round(n),1,12)];}
+function color(n){return n>=9?'#ff453a':n>=7?'#ff9f0a':n>=5?'#ffd60a':'#64d2ff';}
+function estimate(){
+ const q=params(),fault=nearestFault(point.lat,point.lon);
+ const climate=climateFactors(q.temp,q.precip,q.weather,q.activity);
+ const climateZone=autoClimateZone(point.lat,point.lon);
+ let rows=cities.map(c=>{
+  const epicDist=dist(point.lat,point.lon,c[1],c[2]);
+  const az=bearingRad(point.lat,point.lon,c[1],c[2]);
+  const att=intensityAt(q.M,epicDist,q.H,q.region,q.soil,q.type,q.geology,az-fault.strike,fault.dist,q.elev);
+  const exp=cityPolarExposure(q,epicDist,c[3],4000,fault,az,climate);
+  const I=clamp(Math.round(exp.I),1,12),pop=c[3]*1e6;
+  const fatal=pop*exp.rate;
+  return {name:c[0],lat:c[1],lon:c[2],d:epicDist,Re:att.Re,I,raw:exp.I,maxI:exp.maxI,colP:exp.colP,pop,rate:exp.rate,fatal,fatalCol:pop*exp.colRate,fatalNon:pop*exp.nonRate,fatalSec:pop*exp.secRate,fatalClim:pop*exp.climRate,inj:Math.min(pop*0.55,fatal*injuryRatio(exp.I)),rescue:exp.maxRescue,isLocal:false};
+ }).filter(x=>x.I>=4);
+ const minCityDist=Math.min(...cities.map(c=>dist(point.lat,point.lon,c[1],c[2])));
+ if(minCityDist>18){
+  const localRadiusKm=clamp(10+Math.max(0,q.M-5.5)*7.5,10,26);
+  const localPop=Math.PI*localRadiusKm*localRadiusKm*q.density;
+  const exp=cityPolarExposure(q,0,localPop/1e6,q.density,fault,0,climate);
+  const I=clamp(Math.round(exp.I),1,12);
+  if(I>=4){
+   const fatal=localPop*exp.rate;
+   rows.unshift({
+    name:`震中本地县域（半径 ${localRadiusKm.toFixed(0)}km）`,lat:point.lat,lon:point.lon,d:0,Re:q.H,I,raw:exp.I,maxI:exp.maxI,colP:exp.colP,
+    pop:localPop,rate:exp.rate,fatal,fatalCol:localPop*exp.colRate,fatalNon:localPop*exp.nonRate,fatalSec:localPop*exp.secRate,fatalClim:localPop*exp.climRate,
+    inj:Math.min(localPop*0.55,fatal*injuryRatio(exp.I)),rescue:exp.maxRescue,isLocal:true
+   });
+  }
+ }
+ rows.sort((a,b)=>b.fatal-a.fatal||b.I-a.I);
+ const fatal=rows.reduce((s,x)=>s+x.fatal,0);
+ const fatalCol=rows.reduce((s,x)=>s+x.fatalCol,0);
+ const fatalNon=rows.reduce((s,x)=>s+x.fatalNon,0);
+ const fatalSec=rows.reduce((s,x)=>s+x.fatalSec,0);
+ const fatalClim=rows.reduce((s,x)=>s+x.fatalClim,0);
+ const inj=rows.reduce((s,x)=>s+x.inj,0);
+ const sq=rows.reduce((s,x)=>s+x.fatal*x.fatal,0);
+ const sigma=fatal>0?casualtySigma*Math.sqrt(sq)/fatal:casualtySigma;
+ const epic=intensityAt(q.M,0,q.H,q.region,q.soil,q.type,q.geology,0,fault.dist,q.elev);
+ const pga=pgaAt(q.M,0,q.H,q.region,q.soil);
+ const maxRescue=Math.max(0.75,...rows.map(x=>x.rescue),rescueDelayFactor(epic.mean,q.M,q.geology,climate.weatherRescueMult,q));
+ return {
+  rows,aff:rows.reduce((s,x)=>s+x.pop,0),fatal,fatalCol,fatalNon,fatalSec,fatalClim,inj,
+  fatalLo:fatal*Math.exp(-1.6449*sigma),fatalHi:fatal*Math.exp(1.6449*sigma),
+  max:Math.max(1,...rows.map(x=>Math.round(x.maxI)),Math.round(epic.mean)),
+  maxRescue,climate,climateZone,epic,fault,region:intensityCoeffs[q.region].name,pga,q
+ };
+}
+function drawCities(result){
+ let g=$('cities');g.innerHTML='';
+ result.rows.filter(c=>!c.isLocal).forEach(c=>{
+  let p=project(c);
+  node('circle',{cx:p.x,cy:p.y,r:4+Math.max(0,c.I-5)*.55,fill:color(c.I),stroke:'#0b111a','stroke-width':1.4},g);
+  node('text',{x:p.x+6,y:p.y-6,class:'citylabel'},g).textContent=roman(c.I);
+ });
+}
+function kmToPx(km,lat){return {x:km/(111*Math.max(.15,Math.cos(lat*Math.PI/180)))*755/62*zoom,y:km/111*515/36*zoom};}
+function radiusForIntensity(targetI,M,H,region,soil,mech,geo,azDiff,faultDist){
+ let lo=0,hi=600;
+ if(intensityAt(M,0,H,region,soil,mech,geo,azDiff,faultDist,params().elev).mean<targetI)return 0;
+ for(let i=0;i<24;i++){
+  const mid=(lo+hi)/2;
+  if(intensityAt(M,mid,H,region,soil,mech,geo,azDiff,faultDist,params().elev).mean>=targetI)lo=mid;else hi=mid;
+ }
+ return lo;
+}
+function drawZones(fault){
+ let g=$('rings');g.innerHTML='';let q=params(),p=project(point);
+ const deg=(fault.strike*180/Math.PI)-90;
+ [4,5,6,7,8,9,10].forEach(level=>{
+  const rMaj=radiusForIntensity(level,q.M,q.H,q.region,q.soil,q.type,q.geology,0,fault.dist);
+  const rMin=radiusForIntensity(level,q.M,q.H,q.region,q.soil,q.type,q.geology,Math.PI/2,fault.dist);
+  if(rMaj<=2)return;
+  const rx=kmToPx(rMaj,point.lat).x,ry=kmToPx(rMin,point.lat).y;
+  node('ellipse',{
+   cx:p.x,cy:p.y,rx:Math.max(4,rx),ry:Math.max(4,ry),
+   transform:`rotate(${deg.toFixed(1)} ${p.x.toFixed(1)} ${p.y.toFixed(1)})`,
+   fill:color(level),'fill-opacity':level>=9?.12:.06,
+   stroke:color(level),'stroke-width':1.45,'stroke-opacity':.78,'stroke-dasharray':level>=8?'':'4 4'
+  },g);
+  node('text',{x:p.x,y:p.y-ry-4,'text-anchor':'middle',class:'ringlabel',fill:color(level)},g).textContent=roman(level)+'度';
+ });
+}
+function renderFragilityTable(){
+ const body=$('fragilityTableBody');if(!body)return;
+ const clearC=climateFactors(18,5,'clear','0.85');
+ const coldC=climateFactors(-14,0,'cold','1.25');
+ body.innerHTML=[5,6,7,8,9,10,11,12].map(I=>{
+  const mix=fatalityBreakdown(I,'1','0.85','basin',6.5,clearC,1.0);
+  const cold=fatalityBreakdown(I,'1.45','1.25','loess',7.5,coldC,1.35);
+  const hist=fatalityBreakdown(I,'1.85','1.25','plain',7.8,clearC,1.0);
+  return `<tr><td>${roman(I)}</td><td>${(mix.colP*100).toFixed(2)}%</td><td>${(mix.total*100).toFixed(3)}%</td><td>${(cold.total*100).toFixed(2)}%</td><td>${(hist.total*100).toFixed(2)}%</td></tr>`;
+ }).join('');
+}
+function render(){
+ const bm=$('baseMap');if(bm)bm.setAttribute('transform',`translate(${500+pan.x} ${350+pan.y}) scale(${zoom}) translate(-500 -350)`);
+ const r=estimate();lastResult=r;drawZones(r.fault);drawCities(r);drawEpic();
+ $('pga').innerHTML=r.pga.gal===null?'— <small>PGA 不可用</small>':`${r.pga.gal.toFixed(1)} <small>gal（αE）</small>`;
+ $('pgaNote').textContent=(r.pga.valid?'系数范围内（'+r.pga.range+'）':'外推提示：超出 '+r.pga.range)+' · 场地倍数 '+r.pga.factor.toFixed(2);
+ $('climateBadge').textContent=`${r.climateZone} · ${r.q.temp}°C / ${r.q.precip}mm`;
+ $('climateHint').textContent=`当前识别气候带：${r.climateZone}`;
+ $('gbBase').textContent=r.epic.base.toFixed(2)+' 度';
+ $('gbFault').textContent=fmtSigned(r.epic.faultBoost)+`（${r.fault.dist<900?r.fault.dist.toFixed(0)+'km':'远'}）`;
+ $('gbSoil').textContent=fmtSigned(r.epic.soilBoost);
+ $('gbMechGeo').textContent=`${fmtSigned(r.epic.mechBoost)} / ${fmtSigned(r.epic.geoBoost)}`;
+ $('gbElev').textContent=fmtSigned(r.epic.elevBoost)+`（${r.q.elev} m）`;
+ $('gbTotal').textContent=fmtSigned(r.epic.delta)+` → 震中 ${r.epic.mean.toFixed(1)} 度`;
+ $('affected').textContent=Math.round(r.aff).toLocaleString('zh-CN');
+ $('injured').textContent=fmtCount(r.inj);
+ $('fatal').textContent=fmtCount(r.fatal);
+ const tot=Math.max(1e-9,r.fatal);
+ $('barCollapse').style.width=(r.fatal>0?r.fatalCol/tot*100:0).toFixed(1)+'%';
+ $('barNonCol').style.width=(r.fatal>0?r.fatalNon/tot*100:0).toFixed(1)+'%';
+ $('barSec').style.width=(r.fatal>0?r.fatalSec/tot*100:0).toFixed(1)+'%';
+ $('barClimate').style.width=(r.fatal>0?r.fatalClim/tot*100:0).toFixed(1)+'%';
+ $('fatalCollapse').textContent=fmtCount(r.fatalCol);
+ $('fatalNonCol').textContent=fmtCount(r.fatalNon);
+ $('fatalSec').textContent=fmtCount(r.fatalSec);
+ $('fatalClimate').textContent=fmtCount(r.fatalClim);
+ $('fatalRange').textContent=r.fatal<=0?'当前情景下无显著伤亡估算。':`90% 区间 ${fmtCount(r.fatalLo)} – ${fmtCount(r.fatalHi)} 人 · ${geoNameMap[r.q.geology]}`;
+ $('maxint').textContent=roman(r.max)+'度';
+ $('rescueTxt').textContent='×'+r.maxRescue.toFixed(2);
+ $('rainMultTxt').textContent='×'+r.climate.rainLandslideMult.toFixed(2);
+ const socF=((infraMap[r.q.infra]&&infraMap[r.q.infra].fat)||1)*(medicalMap[r.q.medical]||1);
+ $('infraMultTxt').textContent='×'+socF.toFixed(2);
+ $('nearestFaultTxt').textContent=r.fault.dist<900?`${r.fault.name}（${r.fault.dist.toFixed(0)} km）`:'远离主要断裂带';
+ $('faultHint').textContent=`距最近示意断层「${r.fault.name}」约 ${r.fault.dist<900?r.fault.dist.toFixed(0)+' km':'—'}（滑坡权重 ×${r.fault.landslideWeight.toFixed(2)}）。`;
+ $('regionResult').textContent=r.region;
+ $('events').innerHTML=r.rows.slice(0,12).map(c=>`<div class="event"><b>${c.name}${c.isLocal?'<span class="badge badge-local">震中本地</span>':''}　<span style="color:${color(c.I)}">${roman(c.I)}度（局部最高 ${c.maxI.toFixed(1)}）</span></b><span>距震中 ${c.d.toFixed(0)} km · 倒塌率 ${(c.colP*100).toFixed(2)}% · 死亡率 ${(c.rate*100).toFixed(3)}%</span><span>估算死亡 ${fmtCount(c.fatal)}（倒塌 ${fmtCount(c.fatalCol)} / 滑坡 ${fmtCount(c.fatalSec)} / 气候 ${fmtCount(c.fatalClim)}）</span></div>`).join('')||'<div class="event">当前没有区域达到 IV 度。</div>';
+ return r;
+}
+function drawWaveFronts(){
+ let g=$('rings'),p=project(point);const q=params();
+ g.querySelectorAll('.waveP,.waveS,.waveL,.frontlabel').forEach(n=>n.remove());
+ const classes=['waveP','waveS','waveL'];
+ waveSpeeds.forEach((speed,i)=>{
+  const path=speed*elapsed;if(path<=q.H)return;
+  const radius=Math.sqrt(Math.max(0,path*path-q.H*q.H)),px=kmToPx(radius,point.lat);
+  node('ellipse',{cx:p.x,cy:p.y,rx:px.x,ry:px.y,class:classes[i]},g);
+  if(i===1){
+   const Ir=clamp(Math.round(intensityAt(q.M,radius,q.H,q.region,q.soil,q.type,q.geology,0,(lastResult&&lastResult.fault?lastResult.fault.dist:10)).mean),1,12);
+   node('text',{x:p.x+px.x+6,y:p.y+4,class:'frontlabel'},g).textContent='S波前沿 · '+roman(Ir)+'度';
+  }
+ });
+}
+function drawWaveform(){
+ const svg=$('waveSvg');if(!svg)return;svg.innerHTML='';const x0=34,x1=410,w=x1-x0;
+ for(let y of [25,65,105,145])node('path',{d:`M${x0} ${y}H${x1}`,stroke:'rgba(255,255,255,0.08)','stroke-width':1},svg);
+ for(let y of [14,54,94,134])node('path',{d:`M${x0} ${y}V145`,stroke:'rgba(255,255,255,0.04)','stroke-width':1},svg);
+ [['P',25,'#64d2ff'],['S',65,'#ff9f0a'],['面',105,'#ff375f']].forEach(([t,y,col])=>{let z=node('text',{x:9,y:y+3,fill:col,'font-size':9,'font-weight':700},svg);z.textContent=t;});
+ const dkm=Math.min(...cities.map(c=>dist(point.lat,point.lon,c[1],c[2])));
+ const R=hypoDistance(dkm,params().H),arrivals=waveSpeeds.map(v=>R/v);
+ simDuration=Math.max(60,Math.min(240,Math.ceil(Math.max(...arrivals)+18)));
+ $('waveCaption').textContent=`最近示例城市距震中约 ${dkm.toFixed(0)} km · P ${arrivals[0].toFixed(1)}s / S ${arrivals[1].toFixed(1)}s / 面波 ${arrivals[2].toFixed(1)}s`;
+ const colors=['#64d2ff','#ff9f0a','#ff375f'],offsets=[25,65,105];
+ waveSpeeds.forEach((v,i)=>{
+  let d='';
+  for(let j=0;j<=420;j++){
+   const t=j/420*simDuration,tau=t-arrivals[i];let signal=0;
+   if(tau>0){const center=i===0?2:i===1?5:9,width=i===0?4:i===1?8:13,env=Math.exp(-Math.pow((tau-center)/width,2));signal=Math.sin(tau*(i===0?3.1:i===1?2.1:1.1))*env*(i===0?7:i===1?13:16);}
+   const x=x0+j/420*w,y=offsets[i]-signal;d+=(j?'L':'M')+x.toFixed(2)+' '+y.toFixed(2);
+  }
+  node('path',{d,fill:'none',stroke:colors[i],'stroke-width':1.8,'stroke-linecap':'round'},svg);
+ });
+ const playX=x0+clamp(elapsed/simDuration,0,1)*w;
+ node('path',{d:`M${playX} 15V145`,stroke:'#ff453a','stroke-width':1.5,'stroke-dasharray':'3 3'},svg);
+}
+function syncTemp(v,write=true,skip=false){let n=Number(v);if(!Number.isFinite(n))return;n=clamp(Math.round(n),-25,42);$('temp').value=n;if(write)$('tempNum').value=n;$('tempv').textContent=n+' °C';if(!skip)scheduleRender();}
+function syncElev(v,write=true,skip=false){let n=Number(v);if(!Number.isFinite(n))return;n=clamp(Math.round(n),0,5000);$('elev').value=n;if(write)$('elevNum').value=n;$('elevv').textContent=n+' m';if(!skip)scheduleRender();}
+function syncPrecip(v,write=true,skip=false){let n=Number(v);if(!Number.isFinite(n))return;n=clamp(Math.round(n),0,250);$('precip').value=n;if(write)$('precipNum').value=n;$('precipv').textContent=n+' mm';if(!skip)scheduleRender();}
+function applyPreset(key){
+ const p=presets[key];if(!p)return;
+ Array.prototype.forEach.call(document.querySelectorAll('.presetbtn'),function(b){b.classList.toggle('active',b.getAttribute('data-preset')===key);});
+ $('mag').value=p.mag;$('magNum').value=p.mag.toFixed(1);$('magv').textContent=p.mag.toFixed(1);
+ $('depth').value=p.depth;$('depthNum').value=p.depth;$('depthv').textContent=p.depth+' km';
+ $('type').value=p.type;$('region').value=p.region;$('activity').value=p.activity;
+ $('geology').value=p.geology;$('soil').value=p.soil;$('building').value=p.building;$('density').value=p.density;
+ $('weather').value=p.weather;syncTemp(p.temp,true,true);syncPrecip(p.precip,true,true);
+ if(p.elev!=null)syncElev(p.elev,true,true);
+ if(p.infra)$('infra').value=p.infra;
+ if(p.transport)$('transport').value=p.transport;
+ if(p.medical)$('medical').value=p.medical;
+ setPoint(p.lat,p.lon,p.place,true);drawWaveform();
+ $('status').innerHTML=`已载入情景 <b>${p.place}</b>，可直接点击开始模拟。`;
+}
+window.__applyPreset=applyPreset;Array.prototype.forEach.call(document.querySelectorAll('.presetbtn'),function(b){b.addEventListener('click',function(){applyPreset(b.getAttribute('data-preset'));});});
+$('weather').addEventListener('change',e=>{
+ const wp=weatherPresets[e.target.value];
+ if(wp){syncTemp(wp.temp,true,true);syncPrecip(wp.precip,true,true);scheduleRender();}else scheduleRender();
+});
+$('temp').addEventListener('input',e=>syncTemp(e.target.value));$('tempNum').addEventListener('input',e=>{if(e.target.value.trim()!=='')syncTemp(e.target.value,false);});$('tempNum').addEventListener('change',e=>syncTemp(e.target.value,true));
+$('precip').addEventListener('input',e=>syncPrecip(e.target.value));$('precipNum').addEventListener('input',e=>{if(e.target.value.trim()!=='')syncPrecip(e.target.value,false);});$('precipNum').addEventListener('change',e=>syncPrecip(e.target.value,true));
+let _rafId=null,_mapOnlyRaf=null;
+function scheduleRender(){
+ if(_rafId)return;
+ _rafId=requestAnimationFrame(()=>{_rafId=null;render();if(running)drawWaveFronts();});
+}
+function redrawMapOnly(){
+ if(_mapOnlyRaf)return;
+ _mapOnlyRaf=requestAnimationFrame(()=>{
+  _mapOnlyRaf=null;
+  const bm=$('baseMap');if(bm)bm.setAttribute('transform',`translate(${500+pan.x} ${350+pan.y}) scale(${zoom}) translate(-500 -350)`);
+  if(lastResult){drawZones(lastResult.fault);drawCities(lastResult);drawEpic();if(running)drawWaveFronts();}
+ });
+}
+function refresh(){scheduleRender();}
+function tick(){
+ elapsed=Math.min(simDuration,elapsed+1);
+ var _m=Math.floor(elapsed/60),_s=elapsed%60;var mm=(_m<10?'0':'')+_m,ss=(_s<10?'0':'')+_s;
+ $('elapsed').innerHTML=`${mm}:${ss} <small>模拟秒</small>`;
+ $('progress').style.width=Math.min(100,elapsed/simDuration*100)+'%';
+ render();drawWaveFronts();drawWaveform();
+ if(elapsed>=simDuration){clearInterval(timer);timer=null;running=false;paused=false;$('status').innerHTML='<b>模拟完成</b> · 地质与气候耦合结果已更新。';$('run').textContent='↻　重新模拟';$('pause').textContent='暂停动画';$('mapstate').textContent='模拟完成 · 波形为合成示意';}
+}
+function start(){
+ clearInterval(timer);timer=null;elapsed=0;running=true;paused=false;render();drawWaveform();drawWaveFronts();
+ $('eventtime').textContent=new Date($('time').value||Date.now()).toLocaleString('zh-CN');
+ $('status').innerHTML='<b>模拟运行中</b> · 正在推进 P / S / 面波传播。';
+ $('run').textContent='模拟运行中…';$('pause').textContent='暂停动画';$('mapstate').textContent='P 波 / S 波 / 面波传播中';
+ if(window.matchMedia&&window.matchMedia('(max-width:1120px)').matches){setTimeout(()=>{const panel=document.querySelector('.right');if(panel)panel.scrollIntoView({behavior:'smooth',block:'start'});},180);}
+ timer=setInterval(tick,250);
+}
+$('run').addEventListener('click',start);
+$('pause').addEventListener('click',()=>{if(running){clearInterval(timer);timer=null;running=false;paused=true;$('pause').textContent='继续动画';$('status').textContent='动画已暂停；结果保持不变。';}else if(paused&&elapsed<simDuration){running=true;paused=false;$('pause').textContent='暂停动画';$('status').textContent='模拟继续运行';timer=setInterval(tick,250);}});
+$('reset').addEventListener('click',()=>{clearInterval(timer);timer=null;running=false;paused=false;elapsed=0;applyPreset('chengdu');$('elapsed').innerHTML='00:00 <small>模拟秒</small>';$('eventtime').textContent='尚未触发';$('progress').style.width='0';$('status').textContent='等待启动。所有计算均在浏览器本地实时执行。';$('run').textContent='▶　开始地震模拟';$('pause').textContent='暂停动画';});
+function syncMagnitude(v,write=true,skip=false){let n=Number(v);if(!Number.isFinite(n))return;n=clamp(n,3,9.5);$('mag').value=n;if(write)$('magNum').value=n.toFixed(1);$('magv').textContent=n.toFixed(1);if(!skip)scheduleRender();}
+function syncDepth(v,write=true,skip=false){let n=Number(v);if(!Number.isFinite(n))return;n=clamp(Math.round(n),1,70);$('depth').value=n;if(write)$('depthNum').value=n;$('depthv').textContent=n+' km';if(!skip)scheduleRender();}
+$('mag').addEventListener('input',e=>syncMagnitude(e.target.value));$('mag').addEventListener('change',e=>syncMagnitude(e.target.value));$('magNum').addEventListener('input',e=>{if(e.target.value.trim()!=='')syncMagnitude(e.target.value,false);});$('magNum').addEventListener('change',e=>syncMagnitude(e.target.value,true));
+$('depth').addEventListener('input',e=>syncDepth(e.target.value));$('depth').addEventListener('change',e=>syncDepth(e.target.value));$('depthNum').addEventListener('input',e=>{if(e.target.value.trim()!=='')syncDepth(e.target.value,false);});$('depthNum').addEventListener('change',e=>syncDepth(e.target.value,true));
+['soil','type','building','activity','region','geology','density','infra','transport','medical'].forEach(id=>$(id).addEventListener('change',refresh));
+$('elev').addEventListener('input',e=>syncElev(e.target.value));$('elevNum').addEventListener('input',e=>{if(e.target.value.trim()!=='')syncElev(e.target.value,false);});$('elevNum').addEventListener('change',e=>syncElev(e.target.value,true));
+['lat','lon'].forEach(id=>{const update=()=>{let lat=Number($('lat').value),lon=Number($('lon').value);if(Number.isFinite(lat)&&Number.isFinite(lon)&&lat>=18&&lat<=54&&lon>=73&&lon<=135){setPoint(lat,lon,'手动经纬度');}};$(id).addEventListener('change',update);$(id).addEventListener('keydown',e=>{if(e.key==='Enter')update();});});
+function svgPoint(e){const svg=$('mapSvg'),ctm=svg&&svg.getScreenCTM?svg.getScreenCTM():null;if(!ctm)return null;let pt=svg.createSVGPoint();pt.x=e.clientX;pt.y=e.clientY;return pt.matrixTransform(ctm.inverse());}
+function pickMapAtClient(clientX,clientY){
+ let q=svgPoint({clientX:clientX,clientY:clientY});if(!q)return;
+ let x=(q.x-500-pan.x)/zoom+500,y=(q.y-350-pan.y)/zoom+350;
+ if(x<120||x>875||y<85||y>600)return;
+ let c=ll(x,y);if(c.lat<18||c.lat>54||c.lon<73||c.lon>135)return;
+ setPoint(c.lat,c.lon,'地图选点');
+}
+let _lastTapAt=0,_touchStart=null;
+$('mapSvg').addEventListener('click',e=>{if(drag&&drag.moved)return;if(Date.now()-_lastTapAt<450)return;pickMapAtClient(e.clientX,e.clientY);});
+$('mapSvg').addEventListener('touchstart',e=>{if(e.touches&&e.touches.length===1){const t=e.touches[0];_touchStart={x:t.clientX,y:t.clientY,t:Date.now()};}else{_touchStart=null;}},{passive:true});
+$('mapSvg').addEventListener('touchend',e=>{if(!_touchStart||!e.changedTouches||e.changedTouches.length!==1)return;const t=e.changedTouches[0];const d=Math.hypot(t.clientX-_touchStart.x,t.clientY-_touchStart.y);const dt=Date.now()-_touchStart.t;_touchStart=null;if(d<12&&dt<500){_lastTapAt=Date.now();pickMapAtClient(t.clientX,t.clientY);}},{passive:true});
+$('mapSvg').addEventListener('pointerdown',e=>{if(e.pointerType==='touch')return;if(e.target.id==='mapHit'){drag={x:e.clientX,y:e.clientY,px:pan.x,py:pan.y,moved:false};try{$('mapSvg').setPointerCapture(e.pointerId);}catch(_){}}});
+$('mapSvg').addEventListener('pointermove',e=>{if(!drag)return;let dx=e.clientX-drag.x,dy=e.clientY-drag.y;if(Math.abs(dx)+Math.abs(dy)>5)drag.moved=true;if(drag.moved){let scale=$('mapSvg').clientWidth/1000;pan.x=drag.px+dx/Math.max(0.2,scale);pan.y=drag.py+dy/Math.max(0.2,scale);redrawMapOnly();}});
+$('mapSvg').addEventListener('pointerup',()=>{if(drag&&drag.moved){redrawMapOnly();}setTimeout(()=>{drag=null;},60);});$('mapSvg').addEventListener('pointercancel',()=>{drag=null;});
+function setZoom(v){zoom=clamp(v,.6,5);$('zoomLvl').textContent=Math.round(zoom*100)+'%';redrawMapOnly();}
+$('zoomIn').addEventListener('click',()=>setZoom(zoom*1.25));$('zoomOut').addEventListener('click',()=>setZoom(zoom/1.25));
+$('mapSvg').addEventListener('wheel',e=>{e.preventDefault();setZoom(zoom*(e.deltaY<0?1.12:1/1.12));},{passive:false});
+$('mapSvg').addEventListener('dblclick',()=>setZoom(1));
+(()=>{let pts=new Map(),pinchStart=null;const svg=$('mapSvg');svg.addEventListener('pointerdown',e=>{pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2){const[a,b]=[...pts.values()];pinchStart={d:Math.hypot(a.x-b.x,a.y-b.y),z:zoom};}});svg.addEventListener('pointermove',e=>{if(pts.has(e.pointerId))pts.set(e.pointerId,{x:e.clientX,y:e.clientY});if(pts.size===2&&pinchStart){const[a,b]=[...pts.values()];const d=Math.hypot(a.x-b.x,a.y-b.y);setZoom(pinchStart.z*(d/pinchStart.d));}});const clear=e=>{pts.delete(e.pointerId);if(pts.size<2)pinchStart=null;};svg.addEventListener('pointerup',clear);svg.addEventListener('pointercancel',clear);svg.addEventListener('pointerleave',clear);})();
+$('faultToggle').addEventListener('click',()=>{let g=$('faultLayer'),v=g.style.display==='none';g.style.display=v?'':'none';$('faultToggle').setAttribute('aria-pressed',v?'true':'false');});
+$('geoSelect').addEventListener('change',e=>{['geoLayer','geoLayerCrust','geoLayerSeismo'].forEach(id=>{$(id).style.display='none';});const v=e.target.value;const map={tectonic:'geoLayer',crust:'geoLayerCrust',seismo:'geoLayerSeismo'};if(map[v])$(map[v]).style.display='';});
+$('time').value=new Date(Date.now()-new Date().getTimezoneOffset()*60000).toISOString().slice(0,16);
+$('region').value=autoRegion(point.lat,point.lon);
+drawFaults();renderFragilityTable();syncMagnitude($('mag').value,true,true);syncDepth($('depth').value,true,true);
+
+const STORAGE_KEY='china_seismic_sim_offline_v12';
+function saveScenarioLocal(){
+ try{
+  const q=params();
+  localStorage.setItem(STORAGE_KEY,JSON.stringify({lat:point.lat,lon:point.lon,place:$('place').value,mag:q.M,depth:q.H,type:q.type,region:q.region,activity:q.activity,geology:q.geology,soil:q.soil,building:q.building,density:q.density,elev:q.elev,weather:q.weather,temp:q.temp,precip:q.precip,infra:q.infra,transport:q.transport,medical:q.medical,savedAt:new Date().toISOString()}));
+ }catch(_){}
+}
+function setSelectSafe(id,val){
+ const el=$(id);if(!el||val===undefined||val===null)return;
+ const sVal=String(val);
+ for(var _j=0;_j<el.options.length;_j++){if(el.options[_j].value===sVal){el.value=sVal;break;}}
+}
+function applyScenarioObj(d,label){
+ if(!d||typeof d!=='object')return false;
+ if(Number.isFinite(+d.lat)&&Number.isFinite(+d.lon)){point={lat:clamp(+d.lat,18,54),lon:clamp(+d.lon,73,135)};$('lat').value=point.lat.toFixed(4);$('lon').value=point.lon.toFixed(4);}
+ if(typeof d.place==='string')$('place').value=d.place;
+ if(Number.isFinite(+d.mag))syncMagnitude(+d.mag,true,true);
+ if(Number.isFinite(+d.depth))syncDepth(+d.depth,true,true);
+ if(Number.isFinite(+d.elev))syncElev(+d.elev,true,true);
+ if(Number.isFinite(+d.temp))syncTemp(+d.temp,true,true);
+ if(Number.isFinite(+d.precip))syncPrecip(+d.precip,true,true);
+ ['type','region','activity','geology','soil','building','density','weather','infra','transport','medical'].forEach(k=>setSelectSafe(k,d[k]));
+ Array.prototype.forEach.call(document.querySelectorAll('.presetbtn'),function(b){b.classList.remove('active');});
+ render();drawWaveform();
+ $('status').innerHTML=`<b>已载入${label||'本地情景'}</b> · 离线本地实时计算`;
+ return true;
+}
+function restoreScenarioLocal(){
+ try{const raw=localStorage.getItem(STORAGE_KEY);if(raw){const d=JSON.parse(raw);if(d&&d.savedAt)applyScenarioObj(d,'上次保存情景');}}catch(_){}
+}
+['lat','lon','place','mag','magNum','depth','depthNum','type','region','activity','geology','soil','building','elev','elevNum','density','weather','temp','tempNum','precip','precipNum','infra','transport','medical'].forEach(id=>{
+ const el=$(id);if(el)el.addEventListener('change',saveScenarioLocal);
+});
+Array.prototype.forEach.call(document.querySelectorAll('.presetbtn'),function(b){b.addEventListener('click',function(){setTimeout(saveScenarioLocal,30);});});
+if($('exportJson'))$('exportJson').addEventListener('click',()=>{
+ const r=lastResult||estimate(),q=params();
+ const payload={version:'v12-offline',exportedAt:new Date().toISOString(),scenario:{lat:point.lat,lon:point.lon,place:$('place').value,mag:q.M,depth:q.H,type:q.type,region:q.region,activity:q.activity,geology:q.geology,soil:q.soil,building:q.building,density:q.density,elev:q.elev,weather:q.weather,temp:q.temp,precip:q.precip,infra:q.infra,transport:q.transport,medical:q.medical},summary:{maxIntensity:r.max,epicenterIntensity:Number(r.epic.mean.toFixed(2)),affectedPop:Math.round(r.aff),injured:Math.round(r.inj),fatalMedian:Math.round(r.fatal),fatal90Range:[Math.round(r.fatalLo),Math.round(r.fatalHi)],channels:{collapse:Math.round(r.fatalCol),nonCollapse:Math.round(r.fatalNon),secondary:Math.round(r.fatalSec),climate:Math.round(r.fatalClim)}}};
+ const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+ const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download=`seismic_scenario_${point.lat.toFixed(2)}_${point.lon.toFixed(2)}_M${q.M.toFixed(1)}.json`;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
+ $('status').innerHTML='<b>已导出离线 JSON</b> · 可随时重新导入复现情景';
+});
+if($('importJson')&&$('importFile')){
+ $('importJson').addEventListener('click',()=>$('importFile').click());
+ $('importFile').addEventListener('change',e=>{
+  const file=e.target.files&&e.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=()=>{try{const obj=JSON.parse(String(reader.result||'{}'));const sc=obj.scenario||obj;if(applyScenarioObj(sc,'导入 JSON 情景'))saveScenarioLocal();}catch(_){$('status').textContent='导入失败：JSON 格式无效。';}};
+  reader.readAsText(file,'utf-8');
+  e.target.value='';
+ });
+}
+try{render();drawWaveform();}catch(err){if($('status'))$('status').textContent='初始化提示：'+(err&&err.message?err.message:err);}
+setTimeout(function(){try{var raw=localStorage.getItem(STORAGE_KEY);if(raw){var d=JSON.parse(raw);if(d&&d.savedAt)applyScenarioObj(d,'上次保存情景');}}catch(_){}},0);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&running&&timer){clearInterval(timer);timer=null;running=false;paused=true;if($('pause'))$('pause').textContent='继续动画';}});
+})();
+</script></body></html>
